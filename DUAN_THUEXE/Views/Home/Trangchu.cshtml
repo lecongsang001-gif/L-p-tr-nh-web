@@ -1,0 +1,169 @@
+﻿@model DUAN_THUEXE.ViewModels.TrangChuViewModel
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<!-- ============ 1. HERO: cảnh xe máy chạy (canvas + SVG, xem hero-scene.js) ============ -->
+<section class="bz-hero" id="hero">
+
+    <canvas class="bz-scene bz-scene-back" aria-hidden="true"></canvas>
+
+    <div class="bz-hero-inner">
+        <p class="bz-eyebrow"><span class="bz-dot"></span>CHO THUÊ XE MÁY SỐ 1 VIỆT NAM</p>
+
+        <h1 class="bz-title" data-split>Trải nghiệm cùng <span class="bz-gold">BIZBIKE</span></h1>
+
+        <p class="bz-lead">Chọn xe, chọn ngày, đặt xe chỉ trong vài phút. Giá thuê và tiền cọc luôn rõ ràng.</p>
+
+        <!-- THANH TÌM KIẾM
+             name="..." của mỗi ô phải TRÙNG với tham số của ThueXeController.Index(tuKhoa, tuNgay, denNgay) -->
+        <form class="bz-search" asp-controller="ThueXe" asp-action="Index" method="get">
+            <label class="bz-field">
+                <span>Tên xe / hãng</span>
+                <input type="text" name="tuKhoa" placeholder="VD: Honda, Air Blade..." autocomplete="off" />
+            </label>
+            <label class="bz-field">
+                <span>Từ ngày</span>
+                <input type="date" name="tuNgay" />
+            </label>
+            <label class="bz-field">
+                <span>Đến ngày</span>
+                <input type="date" name="denNgay" />
+            </label>
+            <button type="submit" class="bz-search-btn" aria-label="Tìm xe">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+                <span>Tìm xe</span>
+            </button>
+        </form>
+    </div>
+
+    <!-- Xe được chèn vào đây bằng JavaScript. Phần .bz-bike-hit là vùng bấm để bốc đầu -->
+    <div class="bz-bike-host"><div class="bz-bike-hit" title="Bấm để bốc đầu!"></div></div>
+
+    <canvas class="bz-scene bz-scene-front" aria-hidden="true"></canvas>
+
+    <div class="bz-hint">Rê chuột để tăng tốc &nbsp;·&nbsp; Bấm vào xe để bốc đầu</div>
+    <div class="bz-speedo" aria-hidden="true"><b data-speedo>0</b><span>km/h</span></div>
+</section>
+
+<!-- ============ 2. CON SỐ (lấy từ database, đếm tăng dần khi cuộn tới) ============ -->
+<section class="bz-stats" id="thong-ke">
+    <div class="bz-stats-inner">
+        <div class="bz-stat"><b data-count="@Model.SoXe">0</b><span>Xe sẵn sàng cho thuê</span></div>
+        <div class="bz-stat"><b data-count="@Model.SoHang">0</b><span>Hãng xe</span></div>
+        <div class="bz-stat"><b data-count="@Model.SoLuotThue">0</b><span>Lượt đặt xe</span></div>
+        <div class="bz-stat"><b>24/7</b><span>Đặt xe trực tuyến</span></div>
+    </div>
+</section>
+
+<!-- ============ 3. XE NỔI BẬT ============ -->
+@if (Model.XeNoiBat.Any())
+{
+    <section class="bz-section bz-light">
+        <div class="bz-wrap">
+            <div class="bz-section-head">
+                <span class="bz-kicker">XE NỔI BẬT</span>
+                <h2 class="bz-h2">Chọn chiếc xe dành cho bạn</h2>
+                <p>Những mẫu xe đang sẵn sàng. Bấm vào xe để xem giá, tiền cọc và kiểm tra lịch trống.</p>
+            </div>
+
+            <div class="rent-grid">
+                @foreach (var xe in Model.XeNoiBat)
+                {
+                    string anh = string.IsNullOrEmpty(xe.HinhAnh)
+                        ? "/images/xe-mac-dinh.svg"
+                        : (xe.HinhAnh.StartsWith("/") ? xe.HinhAnh : "/images/" + xe.HinhAnh);
+
+                    <div class="rent-card">
+                        <a asp-controller="ThueXe" asp-action="ChiTiet" asp-route-id="@xe.MaXe">
+                            <img src="@anh" alt="@xe.TenXe" loading="lazy" />
+                        </a>
+                        <div class="rent-info">
+                            <span class="rent-tag">@xe.LoaiXeMay</span>
+                            <h3><a asp-controller="ThueXe" asp-action="ChiTiet" asp-route-id="@xe.MaXe">@xe.TenXe</a></h3>
+                            <p class="rent-place">🏍️ @xe.TenHang · @xe.MauSac</p>
+                            <div class="rent-bottom">
+                                <div>
+                                    <p class="price">@xe.GiaTheoNgay.ToString("N0")đ <span>/ ngày</span></p>
+                                    <p class="total">Tiền cọc: @xe.TienCoc.ToString("N0")đ</p>
+                                </div>
+                                <a asp-controller="ThueXe" asp-action="ChiTiet" asp-route-id="@xe.MaXe" class="btn-rent">Xem chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="bz-center">
+                <a class="bz-btn bz-btn-dark bz-magnetic" asp-controller="ThueXe" asp-action="Index">Xem tất cả xe &rarr;</a>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- ============ 4. VÌ SAO CHỌN BIZBIKE ============ -->
+<section class="bz-section bz-white">
+    <div class="bz-wrap">
+        <div class="bz-section-head">
+            <span class="bz-kicker">VÌ SAO CHỌN BIZBIKE</span>
+            <h2 class="bz-h2">Thuê xe dễ dàng, minh bạch</h2>
+        </div>
+
+        <div class="bz-feature-grid">
+            <div class="bz-feature">
+                <div class="bz-ico"><svg viewBox="0 0 24 24"><path pathLength="100" d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /><path pathLength="100" d="M9 12l2 2 4-4" /></svg></div>
+                <h3>Giá rõ ràng</h3>
+                <p>Giá thuê theo ngày, tuần, tháng và tiền cọc được hiển thị trước khi bạn đặt xe.</p>
+            </div>
+            <div class="bz-feature">
+                <div class="bz-ico"><svg viewBox="0 0 24 24"><rect pathLength="100" x="3.5" y="5" width="17" height="15" rx="2.5" /><path pathLength="100" d="M3.5 10h17M8 3v4M16 3v4" /></svg></div>
+                <h3>Kiểm tra lịch trống</h3>
+                <p>Chọn ngày nhận và trả, hệ thống chỉ hiển thị những xe còn trống đúng khoảng thời gian đó.</p>
+            </div>
+            <div class="bz-feature">
+                <div class="bz-ico"><svg viewBox="0 0 24 24"><path pathLength="100" d="M13 2L4 14h6l-1 8 9-12h-6z" /></svg></div>
+                <h3>Đặt xe nhanh</h3>
+                <p>Chỉ vài bước là hoàn tất đơn thuê, theo dõi trạng thái đơn ngay trên website.</p>
+            </div>
+            <div class="bz-feature">
+                <div class="bz-ico"><svg viewBox="0 0 24 24"><path pathLength="100" d="M6 3h8l4 4v14H6z" /><path pathLength="100" d="M14 3v4h4M9 12h6M9 16h6" /></svg></div>
+                <h3>Hợp đồng đầy đủ</h3>
+                <p>Mỗi đơn được xác nhận và lập hợp đồng thuê xe, quyền lợi hai bên được ghi rõ.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 5. 4 BƯỚC THUÊ XE (xe chạy theo thanh cuộn) ============ -->
+<section class="bz-section bz-dark">
+    <div class="bz-wrap">
+        <div class="bz-section-head bz-on-dark">
+            <span class="bz-kicker">QUY TRÌNH</span>
+            <h2 class="bz-h2">Thuê xe chỉ trong 4 bước</h2>
+            <p>Cuộn xuống và xem xe chạy qua từng bước.</p>
+        </div>
+
+        <div class="bz-timeline">
+            <div class="bz-tl-road"><div class="bz-tl-fill"></div><div class="bz-tl-bike"></div></div>
+            <div class="bz-tl-steps">
+                <div class="bz-tl-step"><span class="bz-tl-dot">1</span><h3>Chọn xe</h3><p>Tìm theo hãng, loại xe, giá.</p></div>
+                <div class="bz-tl-step"><span class="bz-tl-dot">2</span><h3>Chọn ngày</h3><p>Kiểm tra xe còn trống.</p></div>
+                <div class="bz-tl-step"><span class="bz-tl-dot">3</span><h3>Đặt xe</h3><p>Xác nhận đơn và thanh toán.</p></div>
+                <div class="bz-tl-step"><span class="bz-tl-dot">4</span><h3>Nhận xe</h3><p>Ký hợp đồng, nhận xe và lên đường.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 6. KÊU GỌI HÀNH ĐỘNG ============ -->
+<section class="bz-cta">
+    <div class="bz-cta-inner">
+        <h2>Sẵn sàng cho chuyến đi tiếp theo?</h2>
+        <p>Chọn xe, chọn ngày và lên đường cùng BIZBIKE.</p>
+        <a class="bz-btn bz-btn-dark bz-magnetic" asp-controller="ThueXe" asp-action="Index">Thuê xe ngay</a>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/hero-scene.js" asp-append-version="true"></script>
+}

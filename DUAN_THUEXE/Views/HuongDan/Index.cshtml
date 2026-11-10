@@ -1,0 +1,199 @@
+﻿@{
+    ViewData["Title"] = "Hướng dẫn thuê xe";
+}
+
+<div class="guide-page">
+    <div class="guide-container">
+
+        <h1 class="guide-title">Hướng dẫn thuê xe tại BIZBIKE</h1>
+        <p class="guide-sub">Chỉ với 5 bước đơn giản, bạn có thể thuê xe máy nhanh chóng và an tâm.</p>
+
+        <!-- TỔNG QUAN 5 BƯỚC: bấm vào để cuộn xuống phần chi tiết (dùng thẻ neo #id) -->
+        <div class="guide-steps">
+            <a class="guide-step" href="#dang-ky">
+                <span class="step-number">1</span>
+                <strong>Đăng ký / Đăng nhập</strong>
+                <small>Tạo tài khoản để đặt xe</small>
+            </a>
+            <a class="guide-step" href="#tim-xe">
+                <span class="step-number">2</span>
+                <strong>Tìm &amp; chọn xe</strong>
+                <small>Lọc theo ngày, giá, loại xe</small>
+            </a>
+            <a class="guide-step" href="#dat-xe">
+                <span class="step-number">3</span>
+                <strong>Đặt xe</strong>
+                <small>Nhập thông tin &amp; xác nhận</small>
+            </a>
+            <a class="guide-step" href="#thanh-toan">
+                <span class="step-number">4</span>
+                <strong>Thanh toán</strong>
+                <small>Chọn phương thức phù hợp</small>
+            </a>
+            <a class="guide-step" href="#nhan-tra-xe">
+                <span class="step-number">5</span>
+                <strong>Nhận &amp; trả xe</strong>
+                <small>Hoàn tất chuyến đi</small>
+            </a>
+        </div>
+
+        <!-- BƯỚC 1 -->
+        <section class="guide-section" id="dang-ky">
+            <h2><span class="step-badge">1</span> Đăng ký và đăng nhập</h2>
+            <ol>
+                <li>Truy cập website BIZBIKE và chọn <strong>Đăng nhập</strong> trên thanh menu.</li>
+                <li>Nếu chưa có tài khoản, chọn <strong>Đăng ký</strong> và nhập thông tin cá nhân.</li>
+                <li>Hệ thống kiểm tra thông tin và tạo tài khoản cho bạn.</li>
+                <li>Đăng nhập để sử dụng các chức năng dành cho khách hàng.</li>
+            </ol>
+            <p class="guide-note">Bạn có thể xem danh sách xe mà không cần đăng nhập, nhưng <strong>cần đăng nhập để đặt xe</strong>.</p>
+        </section>
+
+        <!-- BƯỚC 2 -->
+        <section class="guide-section" id="tim-xe">
+            <h2><span class="step-badge">2</span> Tìm kiếm và chọn xe</h2>
+            <ol>
+                <li>Vào trang <a asp-controller="ThueXe" asp-action="Index">Thuê xe</a>.</li>
+                <li>
+                    Tìm hoặc lọc xe theo:
+                    <ul>
+                        <li>Tên xe hoặc hãng xe</li>
+                        <li>Loại xe</li>
+                        <li>Giá thuê tối đa</li>
+                        <li>Thời gian thuê (từ ngày - đến ngày)</li>
+                    </ul>
+                </li>
+                <li>Xem giá thuê, tiền cọc và tình trạng xe, sau đó chọn xe bạn muốn thuê.</li>
+            </ol>
+            <p class="guide-note">Khi bạn chọn ngày thuê, hệ thống chỉ hiển thị những xe <strong>còn trống trong đúng khoảng thời gian đó</strong>, không chỉ dựa vào tình trạng xe hiện tại.</p>
+        </section>
+
+        <!-- BƯỚC 3 -->
+        <section class="guide-section" id="dat-xe">
+            <h2><span class="step-badge">3</span> Đặt xe</h2>
+            <ol>
+                <li>Chọn xe muốn thuê.</li>
+                <li>
+                    Nhập thông tin thuê:
+                    <ul>
+                        <li>Ngày nhận xe và ngày trả xe dự kiến</li>
+                        <li>Địa điểm nhận xe</li>
+                        <li>Thông tin liên hệ</li>
+                    </ul>
+                </li>
+                <li>Hệ thống kiểm tra: bạn đã đăng nhập, ngày trả sau ngày nhận, xe không bị trùng lịch và đủ điều kiện cho thuê.</li>
+                <li>Xem tiền thuê dự kiến, sau đó <strong>xác nhận đặt xe</strong>.</li>
+                <li>Đơn thuê được tạo với trạng thái <strong>Chờ xác nhận</strong> để BIZBIKE kiểm tra và duyệt.</li>
+            </ol>
+        </section>
+
+        <!-- BƯỚC 4 -->
+        <section class="guide-section" id="thanh-toan">
+            <h2><span class="step-badge">4</span> Thanh toán</h2>
+            <ol>
+                <li>Xem lại tổng tiền thuê của đơn.</li>
+                <li>Chọn phương thức thanh toán và xác nhận.</li>
+                <li>Hệ thống ghi nhận kết quả và thông báo cho bạn.</li>
+            </ol>
+
+            <h3>Các trạng thái thanh toán</h3>
+            <div class="guide-table-wrap">
+                <table class="guide-table">
+                    <thead>
+                        <tr><th>Trạng thái</th><th>Ý nghĩa</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Chưa thanh toán</td><td>Đơn chưa có giao dịch thanh toán.</td></tr>
+                        <tr><td>Đang xử lý</td><td>Giao dịch đang được hệ thống kiểm tra.</td></tr>
+                        <tr><td>Đã thanh toán</td><td>Giao dịch thành công.</td></tr>
+                        <tr><td>Thanh toán thất bại</td><td>Giao dịch không thành công, bạn có thể thử lại.</td></tr>
+                        <tr><td>Đã hoàn tiền</td><td>Tiền đã được hoàn lại theo chính sách hủy đơn.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- BƯỚC 5 -->
+        <section class="guide-section" id="nhan-tra-xe">
+            <h2><span class="step-badge">5</span> Nhận xe và trả xe</h2>
+            <ol>
+                <li>Sau khi đơn được xác nhận, BIZBIKE lập hợp đồng thuê xe cho bạn.</li>
+                <li>Đến đúng địa điểm và thời gian đã chọn để nhận xe, kiểm tra tình trạng xe cùng nhân viên.</li>
+                <li>Sử dụng xe trong thời gian thuê và trả xe đúng hạn.</li>
+                <li>Nhân viên kiểm tra xe khi nhận lại, hợp đồng được hoàn tất.</li>
+            </ol>
+            <p class="guide-note">Nếu xe phát sinh sự cố hoặc có phụ thu, BIZBIKE sẽ thông báo và ghi nhận rõ ràng trong đơn thuê.</p>
+        </section>
+
+        <!-- HỦY ĐƠN -->
+        <section class="guide-section" id="huy-don">
+            <h2>Hủy đơn và hoàn tiền</h2>
+
+            <h3>Đơn chưa thanh toán</h3>
+            <ol>
+                <li>Chọn đơn muốn hủy trong danh sách đơn của bạn.</li>
+                <li>Hệ thống kiểm tra đơn có thuộc về bạn và còn đủ điều kiện hủy hay không.</li>
+                <li>Đơn chuyển sang <strong>Đã hủy</strong> và lịch thuê của xe được giải phóng.</li>
+            </ol>
+
+            <h3>Đơn đã thanh toán</h3>
+            <ol>
+                <li>Gửi yêu cầu hủy đơn.</li>
+                <li>Hệ thống kiểm tra điều kiện hủy theo chính sách của BIZBIKE.</li>
+                <li>BIZBIKE xem xét yêu cầu và xác định số tiền được hoàn.</li>
+                <li>Tiền được hoàn qua phương thức thanh toán phù hợp và bạn nhận thông báo kết quả.</li>
+            </ol>
+
+            <p class="guide-note">Số tiền hoàn <strong>phụ thuộc vào chính sách hủy và thời điểm hủy</strong>, không phải lúc nào cũng hoàn toàn bộ. Hãy hủy sớm nhất có thể để được hoàn nhiều nhất.</p>
+        </section>
+
+        <!-- TRẠNG THÁI ĐƠN -->
+        <section class="guide-section">
+            <h2>Các trạng thái của đơn thuê</h2>
+            <div class="guide-table-wrap">
+                <table class="guide-table">
+                    <thead>
+                        <tr><th>Trạng thái</th><th>Ý nghĩa</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Chờ xác nhận</td><td>Bạn đã đặt xe, BIZBIKE đang kiểm tra đơn.</td></tr>
+                        <tr><td>Đã xác nhận</td><td>Đơn được chấp nhận, xe được giữ cho bạn.</td></tr>
+                        <tr><td>Từ chối</td><td>Đơn không được chấp nhận (ví dụ xe không khả dụng).</td></tr>
+                        <tr><td>Đã hủy</td><td>Đơn đã bị hủy và lịch thuê xe được giải phóng.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CÂU HỎI THƯỜNG GẶP: thẻ <details> của HTML, bấm để mở/đóng, không cần JavaScript -->
+        <section class="guide-section">
+            <h2>Câu hỏi thường gặp</h2>
+
+            <details>
+                <summary>Tôi có thể thuê nhiều xe trong một đơn không?</summary>
+                <p>Có thể, nếu hệ thống cho phép. Mỗi xe trong đơn sẽ được kiểm tra lịch thuê riêng.</p>
+            </details>
+
+            <details>
+                <summary>Vì sao xe tôi muốn thuê không hiện trong danh sách?</summary>
+                <p>Xe có thể đã được đặt trong khoảng thời gian bạn chọn, hoặc đang bảo trì. Hãy thử đổi ngày thuê hoặc chọn xe khác.</p>
+            </details>
+
+            <details>
+                <summary>Đơn của tôi bị từ chối thì sao?</summary>
+                <p>Bạn có thể đặt lại với xe hoặc thời gian khác. Nếu bạn đã thanh toán, khoản tiền sẽ được xử lý hoàn lại theo chính sách.</p>
+            </details>
+
+            <details>
+                <summary>Tôi cần mang gì khi nhận xe?</summary>
+                <p>Bạn cần mang giấy tờ theo yêu cầu của BIZBIKE để lập hợp đồng và đối chiếu thông tin người thuê.</p>
+            </details>
+        </section>
+
+        <div class="guide-cta-box">
+            <h2>Sẵn sàng cho chuyến đi?</h2>
+            <a class="guide-cta" asp-controller="ThueXe" asp-action="Index">Thuê xe ngay</a>
+        </div>
+
+    </div>
+</div>

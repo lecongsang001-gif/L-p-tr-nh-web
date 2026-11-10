@@ -1,0 +1,955 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    background-image: url('/images/banner-motor.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center 100%; /* càng lớn, ảnh càng dịch lên */
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+/* XÓA KHOẢNG TRỐNG MẶC ĐỊNH */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* THANH MENU */
+.main-header {
+    height: 85px;
+    background-color: #1e1e1e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+}
+
+/* LOGO */
+.logo {
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.menu-link {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+    .menu-link:hover {
+        color: #c2a15c;
+    }
+
+/* NÚT CHO THUÊ XE */
+.btn-list-bike {
+    background-color: #b99a5c;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* BANNER */
+.hero {
+    min-height: 620px;
+    background-image: url('/images/banner-motor.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+/* NỘI DUNG BANNER */
+.hero-content {
+    width: 90%;
+    padding-top: 65px;
+}
+
+/* DÒNG CHỮ NHỎ */
+.hero-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    margin-bottom: 5px;
+}
+
+/* TIÊU ĐỀ */
+.hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    margin-top: 0;
+    margin-bottom: 45px;
+}
+
+/* THANH TÌM KIẾM */
+.search-box {
+    background-color: rgba(255, 255, 255, 0.35); /* 0.2 = trong hơn, 0.5 = đục hơn */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    width: 100%;
+    max-width: 1150px;
+    min-height: 75px;
+    margin: auto;
+    border-radius: 50px;
+    padding: 8px 10px 8px 30px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+}
+
+/* TỪNG Ô TÌM KIẾM */
+.search-item {
+    flex: 1;
+    text-align: left;
+    padding: 0 25px;
+    border-left: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+    .search-item label {
+        display: block;
+        font-size: 14px;
+        font-weight: bold;
+        color: #fff;
+    }
+
+    .search-item input {
+        width: 100%;
+        border: none;
+        outline: none;
+        font-size: 17px;
+        color: #fff;
+        background: transparent;
+    }
+
+        .search-item input::placeholder {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Đổi icon lịch sang màu trắng */
+        .search-item input::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+    .search-item label {
+        display: block;
+        font-size: 14px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .search-item input {
+        width: 100%;
+        border: none;
+        outline: none;
+        font-size: 17px;
+        color: #777;
+        background: transparent;
+    }
+
+/* Ô ĐỊA ĐIỂM */
+.location {
+    flex: 2;
+    border-left: none;
+    padding-left: 10px;
+}
+
+/* NÚT TÌM KIẾM */
+.search-button {
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    background-color: #b99a5c;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+    .search-button:hover {
+        background-color: #a98a4d;
+    }
+
+/* ĐIỆN THOẠI / MÀN HÌNH NHỎ */
+@media (max-width: 768px) {
+
+    .main-header {
+        height: auto;
+        padding: 20px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .menu {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .search-box {
+        flex-direction: column;
+        border-radius: 15px;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .search-item {
+        width: 100%;
+        border-left: none;
+        padding: 10px;
+    }
+}
+
+.highlight {
+    color: #d4b06a; /* cùng tông với nút tìm kiếm */
+}
+
+.logo .logo-bike {
+    color: #b99a5c;
+}
+/* ===== TRANG THUÊ XE ===== */
+.rent-page {
+    background-color: #f7f5f0;
+    padding: 50px 20px 80px;
+    min-height: 80vh;
+}
+
+.rent-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.rent-title {
+    font-size: 38px;
+    font-weight: bold;
+    color: #1e1e1e;
+    margin: 0 0 5px;
+}
+
+.rent-sub {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+/* Bộ lọc */
+.filter-bar {
+    background: #fff;
+    border-radius: 16px;
+    padding: 22px 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: flex-end;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    margin-bottom: 40px;
+}
+
+.filter-item {
+    flex: 1;
+    min-width: 170px;
+}
+
+    .filter-item label {
+        display: block;
+        font-size: 13px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 6px;
+    }
+
+    .filter-item input,
+    .filter-item select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 15px;
+        background: #fff;
+        box-sizing: border-box;
+    }
+
+        .filter-item input:focus,
+        .filter-item select:focus {
+            outline: none;
+            border-color: #b99a5c;
+        }
+
+.filter-btn {
+    background: #b99a5c;
+    color: #fff;
+    border: none;
+    padding: 12px 34px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+    .filter-btn:hover {
+        background: #a98a4d;
+    }
+
+/* Lưới xe */
+.rent-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.rent-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+    .rent-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 28px rgba(0,0,0,0.14);
+    }
+
+    .rent-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+    }
+
+.rent-info {
+    padding: 20px;
+}
+
+.rent-tag {
+    display: inline-block;
+    background: #f1e8d3;
+    color: #8a6d2f;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.rent-info h3 {
+    margin: 10px 0 6px;
+    color: #1e1e1e;
+    font-size: 20px;
+}
+
+.rent-place {
+    color: #777;
+    margin: 0 0 16px;
+    font-size: 14px;
+}
+
+.rent-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.rent-card .price {
+    color: #b99a5c;
+    margin: 0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+    .rent-card .price span {
+        color: #999;
+        font-size: 13px;
+        font-weight: normal;
+    }
+
+.total {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #555;
+}
+
+.empty-box {
+    text-align: center;
+    background: #fff;
+    border-radius: 16px;
+    padding: 60px 20px;
+}
+
+@media (max-width: 992px) {
+    .rent-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .rent-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rent-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* ===== BỔ SUNG (BƯỚC 1) ===== */
+
+/* Logo bây giờ là thẻ <a> nên bỏ gạch chân */
+a.logo,
+a.logo:hover {
+    text-decoration: none;
+    color: white;
+}
+
+/* Chân trang */
+.main-footer {
+    background-color: #1e1e1e;
+    color: #bdbdbd;
+    text-align: center;
+    padding: 18px 20px;
+    font-size: 14px;
+}
+
+    .main-footer a {
+        color: #c2a15c;
+        text-decoration: none;
+    }
+
+/* ===== SỬA MÀU CHỮ THANH MENU (BƯỚC 1.1) ===== */
+/* Viết thêm ".main-header" phía trước để độ ưu tiên cao hơn
+   quy tắc "a { color: #0077cc }" trong _Layout.cshtml.css */
+.main-header a.logo,
+.main-header a.logo:hover,
+.main-header .menu-link,
+.main-header .menu-link:visited,
+.main-header .btn-list-bike,
+.main-header .btn-list-bike:visited {
+    color: #ffffff;
+}
+
+    /* Di chuột vào mục menu thì chuyển sang màu vàng đồng */
+    .main-header .menu-link:hover {
+        color: #c2a15c;
+    }
+
+    /* Chữ BIKE trong logo giữ màu vàng đồng */
+    .main-header a.logo .logo-bike {
+        color: #b99a5c;
+    }
+
+/* Link trong chân trang cũng bị ảnh hưởng tương tự */
+footer.main-footer a,
+footer.main-footer a:visited {
+    color: #c2a15c;
+}
+
+/* ===== TRANG HƯỚNG DẪN ===== */
+html {
+    scroll-behavior: smooth; /* bấm link neo thì cuộn mượt */
+}
+
+.guide-page {
+    background-color: #f7f5f0;
+    padding: 50px 20px 80px;
+    min-height: 80vh;
+}
+
+.guide-container {
+    max-width: 960px;
+    margin: auto;
+}
+
+.guide-title {
+    font-size: 38px;
+    font-weight: bold;
+    color: #1e1e1e;
+    margin: 0 0 5px;
+}
+
+.guide-sub {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+/* 5 thẻ tổng quan */
+.guide-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-bottom: 36px;
+}
+
+.guide-step {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    text-decoration: none;
+    color: #1e1e1e;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .guide-step:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        color: #1e1e1e;
+    }
+
+    .guide-step small {
+        color: #888;
+    }
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #b99a5c;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Khối nội dung từng phần */
+.guide-section {
+    background: white;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+    .guide-section h2 {
+        font-size: 24px;
+        font-weight: bold;
+        color: #1e1e1e;
+        margin: 0 0 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .guide-section h3 {
+        font-size: 18px;
+        font-weight: bold;
+        color: #1e1e1e;
+        margin: 22px 0 10px;
+    }
+
+    .guide-section ol,
+    .guide-section ul {
+        padding-left: 22px;
+        margin-bottom: 8px;
+        line-height: 1.7;
+        color: #333;
+    }
+
+    .guide-section li {
+        margin-bottom: 6px;
+    }
+
+    .guide-section a {
+        color: #9a7b3c;
+        font-weight: bold;
+    }
+
+.step-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #b99a5c;
+    color: white;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Ô lưu ý */
+.guide-note {
+    background: #faf4e6;
+    border-left: 4px solid #b99a5c;
+    padding: 12px 16px;
+    border-radius: 6px;
+    color: #4a4132;
+    margin: 16px 0 0;
+}
+
+/* Bảng trạng thái */
+.guide-table-wrap {
+    overflow-x: auto;
+}
+
+.guide-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .guide-table th,
+    .guide-table td {
+        padding: 10px 14px;
+        border-bottom: 1px solid #eee;
+        text-align: left;
+    }
+
+    .guide-table th {
+        background: #1e1e1e;
+        color: white;
+    }
+
+    .guide-table td:first-child {
+        font-weight: bold;
+        white-space: nowrap;
+        color: #1e1e1e;
+    }
+
+/* Câu hỏi thường gặp */
+.guide-section details {
+    border-bottom: 1px solid #eee;
+    padding: 12px 0;
+}
+
+.guide-section summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #1e1e1e;
+}
+
+.guide-section details p {
+    margin: 10px 0 0;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Khối kêu gọi hành động */
+.guide-cta-box {
+    background: #1e1e1e;
+    border-radius: 12px;
+    text-align: center;
+    padding: 36px 20px;
+}
+
+    .guide-cta-box h2 {
+        color: white;
+        font-size: 26px;
+        margin: 0 0 18px;
+    }
+
+.guide-cta {
+    display: inline-block;
+    background: #b99a5c;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 12px 34px;
+    border-radius: 8px;
+}
+
+    .guide-cta:hover {
+        background: #c9aa6c;
+        color: white;
+    }
+
+/* Màn hình nhỏ */
+@media (max-width: 900px) {
+    .guide-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .guide-title {
+        font-size: 30px;
+    }
+
+    .guide-section {
+        padding: 22px 20px;
+    }
+}
+/* ===== TRANG CHI TIẾT XE ===== */
+.breadcrumb-bar {
+    margin-bottom: 20px;
+}
+
+    .breadcrumb-bar a {
+        color: #9a7b3c;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+        .breadcrumb-bar a:hover {
+            text-decoration: underline;
+        }
+
+/* Bố cục 2 cột: trái (ảnh + thông tin) – phải (giá + đặt xe) */
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.detail-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.detail-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+}
+
+    .detail-card h2 {
+        font-size: 20px;
+        font-weight: bold;
+        color: #1e1e1e;
+        margin: 0 0 14px;
+    }
+
+.detail-sticky {
+    position: sticky;
+    top: 20px;
+}
+
+.detail-name {
+    font-size: 30px;
+    font-weight: bold;
+    color: #1e1e1e;
+    margin: 10px 0 6px;
+}
+
+.detail-price {
+    color: #b99a5c;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0 0 14px;
+}
+
+    .detail-price span {
+        color: #999;
+        font-size: 14px;
+        font-weight: normal;
+    }
+
+/* 3 dòng giá tuần / tháng / cọc */
+.price-tiers {
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+    margin-bottom: 18px;
+}
+
+    .price-tiers div {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 0;
+        color: #555;
+    }
+
+    .price-tiers strong {
+        color: #1e1e1e;
+    }
+
+/* Form chọn ngày */
+.detail-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    margin-bottom: 16px;
+}
+
+    .detail-form .filter-item {
+        min-width: 130px;
+    }
+
+    .detail-form .filter-btn {
+        width: 100%;
+    }
+
+/* Hộp thông báo xe còn trống / đã đặt */
+.avail-box {
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.avail-yes {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.avail-no {
+    background: #fdecea;
+    color: #c62828;
+}
+
+.avail-info {
+    background: #faf4e6;
+    color: #4a4132;
+}
+
+.detail-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 15px;
+}
+
+    .detail-total strong {
+        font-size: 22px;
+        color: #1e1e1e;
+    }
+
+.btn-book {
+    display: block;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    padding: 14px;
+    font-size: 17px;
+}
+
+.btn-disabled {
+    background: #ccc;
+    color: #777;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Bảng thông số */
+.spec-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .spec-table td {
+        padding: 10px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+        .spec-table td:first-child {
+            color: #777;
+            width: 40%;
+        }
+
+        .spec-table td:last-child {
+            font-weight: bold;
+            color: #1e1e1e;
+        }
+
+.detail-desc {
+    line-height: 1.7;
+    color: #333;
+    white-space: pre-line; /* giữ xuống dòng trong mô tả */
+    margin: 0;
+}
+
+.muted {
+    color: #999;
+}
+
+.related-title {
+    font-size: 26px;
+    font-weight: bold;
+    color: #1e1e1e;
+    margin: 20px 0 20px;
+}
+
+/* Tên xe và ảnh trong thẻ xe giờ là link: giữ nguyên màu chữ */
+.rent-info h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+    .rent-info h3 a:hover {
+        color: #b99a5c;
+    }
+
+.rent-card > a {
+    display: block;
+}
+
+.rent-card .price {
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-sticky {
+        position: static;
+    }
+
+    .detail-img {
+        height: 260px;
+    }
+}

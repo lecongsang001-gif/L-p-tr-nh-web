@@ -1,0 +1,156 @@
+﻿@model DUAN_THUEXE.ViewModels.ChiTietXeViewModel
+@{
+    ViewData["Title"] = Model.TenXe;
+
+    string anh = string.IsNullOrEmpty(Model.HinhAnh)
+        ? "/images/xe-mac-dinh.svg"
+        : (Model.HinhAnh.StartsWith("/") ? Model.HinhAnh : "/images/" + Model.HinhAnh);
+
+    string? tuNgayStr = Model.TuNgay?.ToString("yyyy-MM-dd");
+    string? denNgayStr = Model.DenNgay?.ToString("yyyy-MM-dd");
+}
+
+<div class="rent-page">
+    <div class="rent-container">
+
+        <!-- ĐƯỜNG DẪN -->
+        <div class="breadcrumb-bar">
+            <a asp-controller="ThueXe" asp-action="Index"
+               asp-route-tuNgay="@tuNgayStr" asp-route-denNgay="@denNgayStr">&larr; Quay lại danh sách xe</a>
+        </div>
+
+        <div class="detail-layout">
+
+            <!-- CỘT TRÁI: HÌNH ẢNH + THÔNG SỐ + MÔ TẢ -->
+            <div class="detail-left">
+                <img class="detail-img" src="@anh" alt="@Model.TenXe" />
+
+                <div class="detail-card">
+                    <h2>Thông số xe</h2>
+                    <table class="spec-table">
+                        <tr><td>Hãng xe</td><td>@Model.TenHang</td></tr>
+                        <tr><td>Loại xe</td><td>@Model.LoaiXeMay</td></tr>
+                        <tr><td>Phân khối</td><td>@Model.PhanKhoi cc</td></tr>
+                        @if (Model.NamSanXuat.HasValue)
+                        {
+                            <tr><td>Năm sản xuất</td><td>@Model.NamSanXuat</td></tr>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.MauSac))
+                        {
+                            <tr><td>Màu sắc</td><td>@Model.MauSac</td></tr>
+                        }
+                    </table>
+                </div>
+
+                <div class="detail-card">
+                    <h2>Mô tả</h2>
+                    @if (string.IsNullOrWhiteSpace(Model.MoTa))
+                    {
+                        <p class="detail-desc muted">Xe chưa có mô tả chi tiết.</p>
+                    }
+                    else
+                    {
+                        <p class="detail-desc">@Model.MoTa</p>
+                    }
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI: GIÁ + KIỂM TRA NGÀY + ĐẶT XE -->
+            <div class="detail-right">
+                <div class="detail-card detail-sticky">
+
+                    <span class="rent-tag">@Model.LoaiXeMay</span>
+                    <h1 class="detail-name">@Model.TenXe</h1>
+                    <p class="rent-place">🏍️ @Model.TenHang · @Model.MauSac</p>
+
+                    <p class="detail-price">@Model.GiaTheoNgay.ToString("N0")đ <span>/ ngày</span></p>
+
+                    <div class="price-tiers">
+                        <div><span>Theo tuần</span><strong>@Model.GiaTheoTuan.ToString("N0")đ</strong></div>
+                        <div><span>Theo tháng</span><strong>@Model.GiaTheoThang.ToString("N0")đ</strong></div>
+                        <div><span>Tiền cọc</span><strong>@Model.TienCoc.ToString("N0")đ</strong></div>
+                    </div>
+
+                    <!-- FORM CHỌN NGÀY: gửi GET về chính trang này
+                         asp-route-id làm URL thành /ThueXe/ChiTiet/{mã xe}
+                         tuNgay, denNgay sẽ được thêm vào sau dấu ? -->
+                    <form method="get" asp-controller="ThueXe" asp-action="ChiTiet" asp-route-id="@Model.MaXe" class="detail-form">
+                        <div class="filter-item">
+                            <label>Từ ngày</label>
+                            <input type="date" name="tuNgay" value="@tuNgayStr" />
+                        </div>
+                        <div class="filter-item">
+                            <label>Đến ngày</label>
+                            <input type="date" name="denNgay" value="@denNgayStr" />
+                        </div>
+                        <button type="submit" class="filter-btn">Kiểm tra</button>
+                    </form>
+
+                    <!-- KẾT QUẢ KIỂM TRA LỊCH -->
+                    @if (!Model.SanSangChoThue)
+                    {
+                        <div class="avail-box avail-no">Xe hiện không nhận cho thuê.</div>
+                    }
+                    else if (Model.ConTrong == true)
+                    {
+                        <div class="avail-box avail-yes">✔ Xe còn trống trong khoảng ngày bạn chọn.</div>
+                        <div class="detail-total">
+                            <span>Tổng @Model.SoNgay ngày thuê</span>
+                            <strong>@Model.TongTien.ToString("N0")đ</strong>
+                        </div>
+                    }
+                    else if (Model.ConTrong == false)
+                    {
+                        <div class="avail-box avail-no">✖ Xe đã có người đặt trong khoảng ngày này. Hãy chọn ngày khác hoặc xe khác.</div>
+                    }
+                    else
+                    {
+                        <div class="avail-box avail-info">Chọn ngày thuê để kiểm tra xe còn trống và xem tổng tiền.</div>
+                    }
+
+                    <!-- NÚT ĐẶT XE: chỉ bấm được khi xe sẵn sàng và không bị trùng lịch -->
+                    @if (Model.SanSangChoThue && Model.ConTrong != false)
+                    {
+                        @* TODO Bước 4: đổi href="#" thành link tới trang đặt xe *@
+                        <a href="#" class="btn-rent btn-book">Đặt xe này</a>
+                    }
+                    else
+                    {
+                        <span class="btn-rent btn-book btn-disabled">Không thể đặt</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- XE CÙNG LOẠI -->
+        @if (Model.XeLienQuan.Any())
+        {
+            <h2 class="related-title">Xe cùng loại</h2>
+            <div class="rent-grid">
+                @foreach (var xe in Model.XeLienQuan)
+                {
+                    string anhLQ = string.IsNullOrEmpty(xe.HinhAnh)
+                        ? "/images/xe-mac-dinh.svg"
+                        : (xe.HinhAnh.StartsWith("/") ? xe.HinhAnh : "/images/" + xe.HinhAnh);
+
+                    <div class="rent-card">
+                        <a asp-action="ChiTiet" asp-route-id="@xe.MaXe"
+                           asp-route-tuNgay="@tuNgayStr" asp-route-denNgay="@denNgayStr">
+                            <img src="@anhLQ" alt="@xe.TenXe" />
+                        </a>
+                        <div class="rent-info">
+                            <span class="rent-tag">@xe.LoaiXeMay</span>
+                            <h3>
+                                <a asp-action="ChiTiet" asp-route-id="@xe.MaXe"
+                                   asp-route-tuNgay="@tuNgayStr" asp-route-denNgay="@denNgayStr">@xe.TenXe</a>
+                            </h3>
+                            <p class="rent-place">🏍️ @xe.TenHang · @xe.MauSac</p>
+                            <p class="price">@xe.GiaTheoNgay.ToString("N0")đ <span>/ ngày</span></p>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+    </div>
+</div>

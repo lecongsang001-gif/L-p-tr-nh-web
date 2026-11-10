@@ -1,0 +1,91 @@
+﻿@model List<DUAN_THUEXE.ViewModels.XeViewModel>
+@{
+    ViewData["Title"] = "Thuê xe";
+    int soNgay = ViewBag.SoNgay ?? 1;
+    var dsLoai = (List<string>)ViewBag.DanhSachLoai;
+    string? tuNgayStr = ViewBag.TuNgay;
+    string? denNgayStr = ViewBag.DenNgay;
+}
+
+<div class="rent-page">
+    <div class="rent-container">
+
+        <h1 class="rent-title">Thuê xe máy</h1>
+        <p class="rent-sub">Tìm thấy <strong>@Model.Count</strong> xe phù hợp</p>
+
+        <!-- BỘ LỌC -->
+        <form method="get" asp-controller="ThueXe" asp-action="Index" class="filter-bar">
+            <div class="filter-item">
+                <label>Tên xe / hãng</label>
+                <input type="text" name="tuKhoa" value="@ViewBag.TuKhoa" placeholder="VD: Honda, Air Blade..." />
+            </div>
+            <div class="filter-item">
+                <label>Từ ngày</label>
+                <input type="date" name="tuNgay" value="@ViewBag.TuNgay" />
+            </div>
+            <div class="filter-item">
+                <label>Đến ngày</label>
+                <input type="date" name="denNgay" value="@ViewBag.DenNgay" />
+            </div>
+            <div class="filter-item">
+                <label>Loại xe</label>
+                <select name="loaiXeMay">
+                    <option value="">Tất cả</option>
+                    @foreach (var loai in dsLoai)
+                    {
+                        <option value="@loai" selected="@((string?)ViewBag.LoaiXeMay == loai)">@loai</option>
+                    }
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>Giá tối đa / ngày</label>
+                <input type="number" name="giaMax" value="@ViewBag.GiaMax" placeholder="VD: 200000" step="10000" min="0" />
+            </div>
+            <button type="submit" class="filter-btn">Tìm xe</button>
+        </form>
+
+        <!-- DANH SÁCH XE -->
+        @if (!Model.Any())
+        {
+            <div class="empty-box">
+                <h3>Không tìm thấy xe phù hợp</h3>
+                <p>Hãy thử đổi từ khóa, ngày thuê hoặc nới rộng mức giá.</p>
+                <a asp-action="Index" class="btn-rent">Xem tất cả xe</a>
+            </div>
+        }
+        else
+        {
+            <div class="rent-grid">
+                @foreach (var xe in Model)
+                {
+                    string anh = string.IsNullOrEmpty(xe.HinhAnh)
+                        ? "/images/xe-mac-dinh.svg"
+                        : (xe.HinhAnh.StartsWith("/") ? xe.HinhAnh : "/images/" + xe.HinhAnh);
+
+                    <div class="rent-card">
+                        <a asp-action="ChiTiet" asp-route-id="@xe.MaXe" asp-route-tuNgay="@tuNgayStr" asp-route-denNgay="@denNgayStr">
+                            <img src="@anh" alt="@xe.TenXe" />
+                        </a>
+                        <div class="rent-info">
+                            <span class="rent-tag">@xe.LoaiXeMay</span>
+                            <h3><a asp-action="ChiTiet" asp-route-id="@xe.MaXe" asp-route-tuNgay="@tuNgayStr" asp-route-denNgay="@denNgayStr">@xe.TenXe</a></h3>
+                            <p class="rent-place">🏍️ @xe.TenHang · @xe.MauSac</p>
+
+                            <div class="rent-bottom">
+                                <div>
+                                    <p class="price">@xe.GiaTheoNgay.ToString("N0")đ <span>/ ngày</span></p>
+                                    @if (soNgay > 1)
+                                    {
+                                        <p class="total">Tổng @soNgay ngày: <strong>@((xe.GiaTheoNgay * soNgay).ToString("N0"))đ</strong></p>
+                                    }
+                                    <p class="total">Tiền cọc: @xe.TienCoc.ToString("N0")đ</p>
+                                </div>
+                                <a asp-action="ChiTiet" asp-route-id="@xe.MaXe" asp-route-tuNgay="@tuNgayStr" asp-route-denNgay="@denNgayStr" class="btn-rent">Xem chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,281 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|c:\\users\\admin\\source\\repos\\duan_thuexe\\duan_thuexe\\controllers\\thuexecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|solutionrelative:duan_thuexe\\controllers\\thuexecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|c:\\users\\admin\\source\\repos\\duan_thuexe\\duan_thuexe\\controllers\\huongdancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|solutionrelative:duan_thuexe\\controllers\\huongdancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|c:\\users\\admin\\source\\repos\\duan_thuexe\\duan_thuexe\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|solutionrelative:duan_thuexe\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|c:\\users\\admin\\source\\repos\\duan_thuexe\\duan_thuexe\\models\\chitietdonthue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|solutionrelative:duan_thuexe\\models\\chitietdonthue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|c:\\users\\admin\\source\\repos\\duan_thuexe\\duan_thuexe\\viewmodels\\xeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|solutionrelative:duan_thuexe\\viewmodels\\xeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|c:\\users\\admin\\source\\repos\\duan_thuexe\\duan_thuexe\\viewmodels\\trangchuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|solutionrelative:duan_thuexe\\viewmodels\\trangchuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|c:\\users\\admin\\source\\repos\\duan_thuexe\\duan_thuexe\\viewmodels\\chitietxeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|solutionrelative:duan_thuexe\\viewmodels\\chitietxeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|c:\\users\\admin\\source\\repos\\duan_thuexe\\duan_thuexe\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|solutionrelative:duan_thuexe\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|c:\\users\\admin\\source\\repos\\duan_thuexe\\duan_thuexe\\views\\thuexe\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|solutionrelative:duan_thuexe\\views\\thuexe\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|c:\\users\\admin\\source\\repos\\duan_thuexe\\duan_thuexe\\views\\thuexe\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|solutionrelative:duan_thuexe\\views\\thuexe\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|c:\\users\\admin\\source\\repos\\duan_thuexe\\duan_thuexe\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|solutionrelative:duan_thuexe\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|c:\\users\\admin\\source\\repos\\duan_thuexe\\duan_thuexe\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|solutionrelative:duan_thuexe\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|c:\\users\\admin\\source\\repos\\duan_thuexe\\duan_thuexe\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|solutionrelative:duan_thuexe\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|c:\\users\\admin\\source\\repos\\duan_thuexe\\duan_thuexe\\views\\huongdan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|solutionrelative:duan_thuexe\\views\\huongdan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|c:\\users\\admin\\source\\repos\\duan_thuexe\\duan_thuexe\\wwwroot\\css\\bizbike-ui.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{B14B1C82-DB80-4871-97D8-CD48838FA821}|DUAN_THUEXE\\DUAN_THUEXE.csproj|solutionrelative:duan_thuexe\\wwwroot\\css\\bizbike-ui.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 16,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ChiTietDonThue.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Models\\ChiTietDonThue.cs",
+              "RelativeDocumentMoniker": "DUAN_THUEXE\\Models\\ChiTietDonThue.cs",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Models\\ChiTietDonThue.cs",
+              "RelativeToolTip": "DUAN_THUEXE\\Models\\ChiTietDonThue.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-09T16:27:31.716Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "XeViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\ViewModels\\XeViewModel.cs",
+              "RelativeDocumentMoniker": "DUAN_THUEXE\\ViewModels\\XeViewModel.cs",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\ViewModels\\XeViewModel.cs",
+              "RelativeToolTip": "DUAN_THUEXE\\ViewModels\\XeViewModel.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAA5wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-09T16:27:28.22Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "TrangChuViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\ViewModels\\TrangChuViewModel.cs",
+              "RelativeDocumentMoniker": "DUAN_THUEXE\\ViewModels\\TrangChuViewModel.cs",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\ViewModels\\TrangChuViewModel.cs",
+              "RelativeToolTip": "DUAN_THUEXE\\ViewModels\\TrangChuViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-09T16:27:26.269Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ChiTietXeViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\ViewModels\\ChiTietXeViewModel.cs",
+              "RelativeDocumentMoniker": "DUAN_THUEXE\\ViewModels\\ChiTietXeViewModel.cs",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\ViewModels\\ChiTietXeViewModel.cs",
+              "RelativeToolTip": "DUAN_THUEXE\\ViewModels\\ChiTietXeViewModel.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAxwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-09T16:27:23.337Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Program.cs",
+              "RelativeDocumentMoniker": "DUAN_THUEXE\\Program.cs",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Program.cs",
+              "RelativeToolTip": "DUAN_THUEXE\\Program.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAA0AAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-09T16:27:02.984Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Views\\ThueXe\\Index.cshtml",
+              "RelativeDocumentMoniker": "DUAN_THUEXE\\Views\\ThueXe\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Views\\ThueXe\\Index.cshtml",
+              "RelativeToolTip": "DUAN_THUEXE\\Views\\ThueXe\\Index.cshtml",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAAAFoAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-09T16:26:57.132Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "DUAN_THUEXE\\Views\\Shared\\Error.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "DUAN_THUEXE\\Views\\Shared\\Error.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-09T16:26:42.334Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "DUAN_THUEXE\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "DUAN_THUEXE\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-09T16:26:39.908Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "DUAN_THUEXE\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "DUAN_THUEXE\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-09T16:26:34.934Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Views\\HuongDan\\Index.cshtml",
+              "RelativeDocumentMoniker": "DUAN_THUEXE\\Views\\HuongDan\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Views\\HuongDan\\Index.cshtml",
+              "RelativeToolTip": "DUAN_THUEXE\\Views\\HuongDan\\Index.cshtml",
+              "ViewState": "AgIAAJYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-09T16:26:24.77Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "bizbike-ui.css",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\wwwroot\\css\\bizbike-ui.css",
+              "RelativeDocumentMoniker": "DUAN_THUEXE\\wwwroot\\css\\bizbike-ui.css",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\wwwroot\\css\\bizbike-ui.css",
+              "RelativeToolTip": "DUAN_THUEXE\\wwwroot\\css\\bizbike-ui.css",
+              "ViewState": "AgIAAPAAAAAAAAAAAAAAAAQBAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-11-09T11:37:41.257Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "DUAN_THUEXE\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "DUAN_THUEXE\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAxwE4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-08T15:17:51.369Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ThueXeController.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Controllers\\ThueXeController.cs",
+              "RelativeDocumentMoniker": "DUAN_THUEXE\\Controllers\\ThueXeController.cs",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Controllers\\ThueXeController.cs",
+              "RelativeToolTip": "DUAN_THUEXE\\Controllers\\ThueXeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-06T17:06:02.439Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HuongDanController.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Controllers\\HuongDanController.cs",
+              "RelativeDocumentMoniker": "DUAN_THUEXE\\Controllers\\HuongDanController.cs",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Controllers\\HuongDanController.cs",
+              "RelativeToolTip": "DUAN_THUEXE\\Controllers\\HuongDanController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-06T17:05:56.773Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ChiTiet.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Views\\ThueXe\\ChiTiet.cshtml",
+              "RelativeDocumentMoniker": "DUAN_THUEXE\\Views\\ThueXe\\ChiTiet.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\DUAN_THUEXE\\DUAN_THUEXE\\Views\\ThueXe\\ChiTiet.cshtml",
+              "RelativeToolTip": "DUAN_THUEXE\\Views\\ThueXe\\ChiTiet.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJAAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-06T16:59:51.473Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

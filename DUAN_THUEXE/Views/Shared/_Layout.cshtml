@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e0e11" />
+    <title>@ViewData["Title"] - BIZBIKE</title>
+
+    <!-- Nếu đã xem màn hình chờ trong phiên này thì bỏ qua để không làm phiền -->
+    <script>
+            (function () { try { if (sessionStorage.getItem('bz-seen')) document.documentElement.classList.add('bz-no-pre'); } catch (e) { } })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <!-- File giao diện mới: phải nằm SAU site.css để ghi đè -->
+    <link rel="stylesheet" href="~/css/bizbike-ui.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/DUAN_THUEXE.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- MÀN HÌNH CHỜ: xe chạy từ trái sang phải theo % tải trang -->
+    <div id="bz-preloader" aria-hidden="true">
+        <div class="bz-pre-logo">BIZ<span>BIKE</span></div>
+        <div class="bz-pre-road">
+            <div class="bz-pre-fill"></div>
+            <div class="bz-pre-bike"></div>
+        </div>
+        <div class="bz-pre-pct">0%</div>
+    </div>
+
+    <!-- THANH MENU DÙNG CHUNG CHO MỌI TRANG -->
+    <header class="main-header">
+
+        <a class="logo" asp-controller="Home" asp-action="Index">BIZ<span class="logo-bike">BIKE</span></a>
+
+        <nav class="menu">
+            <a class="menu-link" asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <a class="menu-link" asp-controller="ThueXe" asp-action="Index">Thuê xe</a>
+            <a class="menu-link" asp-controller="HuongDan" asp-action="Index">Hướng dẫn</a>
+            <a class="menu-link" href="#">Tra cứu đơn</a>
+            <a class="menu-link" href="#">Đăng nhập</a>
+        </nav>
+
+        <a href="#" class="btn-list-bike">Cho thuê xe</a>
+
+        <button class="bz-burger" type="button" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+
+        <!-- Thanh tiến trình cuộn trang, có xe chạy trên đó -->
+        <div class="bz-progress" aria-hidden="true">
+            <span class="bz-progress-bar"></span>
+            <div class="bz-progress-bike"></div>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG TỪNG TRANG SẼ ĐƯỢC ĐẶT VÀO ĐÂY -->
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="main-footer">
+        <div class="bz-footer-road" aria-hidden="true"><div class="bz-footer-bike"></div></div>
+        <div class="bz-footer-inner">
+            <div class="bz-footer-brand">BIZ<span>BIKE</span></div>
+            <p>Cho thuê xe máy nhanh chóng, giá rõ ràng.</p>
+            <nav class="bz-footer-links">
+                <a asp-controller="ThueXe" asp-action="Index">Thuê xe</a>
+                <a asp-controller="HuongDan" asp-action="Index">Hướng dẫn</a>
+                <a asp-controller="Home" asp-action="Privacy">Chính sách</a>
+            </nav>
+            <small>&copy; 2026 BIZBIKE</small>
+        </div>
+    </footer>
+
+    <!-- Nút lên đầu trang (vòng tròn hiển thị % đã cuộn) -->
+    <button id="bz-top" class="bz-top" type="button" aria-label="Lên đầu trang">
+        <svg viewBox="0 0 52 52" aria-hidden="true">
+            <circle class="bz-ring-bg" cx="26" cy="26" r="22" />
+            <circle class="bz-ring-fg" cx="26" cy="26" r="22" />
+            <path d="M19 29l7-7 7 7" />
+        </svg>
+    </button>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/bike-svg.js" asp-append-version="true"></script>
+    <script src="~/js/bizbike-ui.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
