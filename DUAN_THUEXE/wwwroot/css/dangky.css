@@ -1,0 +1,619 @@
+﻿/* Bố cục chung */
+.register-page {
+    min-height: calc(100vh - 100px);
+    padding: 50px 20px;
+    background: #f7f5f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Be Vietnam Pro", sans-serif;
+}
+
+    .register-page * {
+        box-sizing: border-box;
+    }
+
+    /* Khung đăng ký */
+    .register-page .register-container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        width: 100%;
+        max-width: 1150px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+        animation: registerShow 0.8s ease;
+    }
+
+    /* ==================== PHẦN GIỚI THIỆU ==================== */
+
+    .register-page .register-left {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 45px;
+        background: linear-gradient(145deg, #161616, #24211c);
+        color: white;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+        /* Hiệu ứng ánh sáng */
+        .register-page .register-left::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(196, 162, 96, 0.12);
+            filter: blur(60px);
+            top: -100px;
+            right: -150px;
+            z-index: -1;
+            animation: lightMove 7s ease-in-out infinite alternate;
+        }
+
+        .register-page .register-left::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(196, 162, 96, 0.2);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -120px;
+            z-index: -1;
+        }
+
+    /* Logo BIZBIKE */
+    .register-page .register-brand {
+        font-size: 40px;
+        font-weight: 800;
+        font-style: italic;
+        margin-bottom: 40px;
+        letter-spacing: -1px;
+    }
+
+        .register-page .register-brand span {
+            color: #c4a260;
+        }
+
+    .register-page .register-caption {
+        color: #c4a260;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 18px;
+    }
+
+    /* Nội dung giới thiệu */
+    .register-page .register-left h1 {
+        font-size: 35px;
+        font-weight: 800;
+        line-height: 1.5;
+        margin: 0 0 20px;
+    }
+
+        .register-page .register-left h1 span {
+            color: #c4a260;
+        }
+
+    .register-page .register-left p {
+        color: #bdbdbd;
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    /* Quyền lợi thành viên */
+    .register-page .register-benefits {
+        margin-top: 25px;
+    }
+
+    .register-page .benefit-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 0;
+        color: #ddd;
+        font-size: 13px;
+        border-bottom: 1px solid #333;
+        transition: 0.3s;
+    }
+
+        .register-page .benefit-item:hover {
+            transform: translateX(8px);
+            color: #c4a260;
+        }
+
+        .register-page .benefit-item span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            background: rgba(196, 162, 96, 0.1);
+            color: #c4a260;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .register-page .benefit-item:hover span {
+            background: #c4a260;
+            color: #191919;
+        }
+
+    /* ==================== KHẨU HIỆU ==================== */
+
+    .register-page .register-slogan {
+        position: relative;
+        text-align: center;
+        padding: 30px 15px;
+        margin-top: 40px;
+        border: 1px solid rgba(196, 162, 96, 0.3);
+        border-radius: 12px;
+        background: rgba(196, 162, 96, 0.05);
+        overflow: hidden;
+    }
+
+        /* Ánh sáng lướt qua khẩu hiệu */
+        .register-page .register-slogan::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient( 90deg, transparent, rgba(196, 162, 96, 0.15), transparent );
+            transform: skewX(-25deg);
+            animation: sloganShine 5s infinite;
+            pointer-events: none;
+        }
+
+        .register-page .register-slogan span {
+            display: block;
+            color: white;
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+
+        .register-page .register-slogan strong {
+            display: block;
+            color: #c4a260;
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-top: 10px;
+            text-shadow: 0 0 20px rgba(196, 162, 96, 0.3);
+        }
+
+    .register-page .slogan-line {
+        width: 80px;
+        height: 3px;
+        background: #c4a260;
+        border-radius: 5px;
+        margin: 18px auto 0;
+        animation: lineMove 3s ease-in-out infinite alternate;
+    }
+
+    /* ==================== FORM ĐĂNG KÝ ==================== */
+
+    .register-page .register-right {
+        padding: 40px 45px;
+        min-width: 0;
+        background: white;
+    }
+
+    .register-page .register-welcome {
+        color: #9b7b3d;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    .register-page .register-right h2 {
+        font-size: 32px;
+        font-weight: 800;
+        color: #222;
+        margin: 0 0 12px;
+    }
+
+    .register-page .register-description {
+        color: #777;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 25px;
+    }
+
+    /* Tiêu đề nhóm thông tin */
+    .register-page .register-section-title {
+        font-size: 12px;
+        font-weight: 800;
+        color: #9b7b3d;
+        letter-spacing: 1px;
+        padding-bottom: 12px;
+        margin: 22px 0 18px;
+        border-bottom: 1px solid #eee;
+    }
+
+    /* Bố trí hai ô trên một hàng */
+    .register-page .register-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    /* Các ô nhập dữ liệu */
+    .register-page .register-group {
+        min-width: 0;
+        margin-bottom: 18px;
+    }
+
+        .register-page .register-group label {
+            display: block;
+            color: #333;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+
+            .register-page .register-group label span {
+                color: #dc3545;
+            }
+
+        .register-page .register-group input {
+            width: 100%;
+            height: 48px;
+            background: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            padding: 12px 15px;
+            color: #222;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+            .register-page .register-group input::placeholder {
+                color: #aaa;
+            }
+
+            /* Hiệu ứng khi di chuột */
+            .register-page .register-group input:hover {
+                border-color: #c4a260;
+            }
+
+            /* Hiệu ứng khi nhập dữ liệu */
+            .register-page .register-group input:focus {
+                border-color: #c4a260;
+                background: white;
+                box-shadow: 0 0 0 4px rgba(196, 162, 96, 0.12);
+            }
+
+        .register-page .register-group.focused label {
+            color: #9b7b3d;
+        }
+
+        .register-page .register-group.focused input {
+            box-shadow: 0 0 12px rgba(196, 162, 96, 0.25);
+        }
+
+    /* ==================== MẬT KHẨU ==================== */
+
+    .register-page .register-password {
+        position: relative;
+    }
+
+        .register-page .register-password input {
+            padding-right: 70px;
+        }
+
+    /* Nút hiện và ẩn mật khẩu */
+    .register-page .toggle-password {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: #9b7b3d;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .register-page .toggle-password:hover {
+            color: #222;
+        }
+
+    .register-page .password-note {
+        display: block;
+        color: #888;
+        font-size: 11px;
+        line-height: 1.7;
+        margin-top: 7px;
+    }
+
+    /* Thanh đánh giá độ mạnh mật khẩu */
+    .register-page .password-strength {
+        width: 100%;
+        height: 6px;
+        background: #e5e5e5;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 10px;
+    }
+
+    .register-page #passwordStrength {
+        width: 0;
+        height: 100%;
+        border-radius: 10px;
+        transition: width 0.4s ease, background 0.4s ease;
+    }
+
+    /* Thông báo độ mạnh và xác nhận mật khẩu */
+    .register-page #strengthText,
+    .register-page #passwordMatch {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 6px;
+        transition: color 0.3s;
+    }
+
+    /* ==================== THÔNG BÁO LỖI ==================== */
+
+    .register-page .register-error {
+        display: block;
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 5px;
+        line-height: 1.6;
+    }
+
+    .register-page .input-validation-error {
+        border-color: #dc3545 !important;
+        background: #fff8f8 !important;
+    }
+
+    .register-page .validation-summary-valid,
+    .register-page .field-validation-valid {
+        display: none;
+    }
+
+    .register-page .validation-summary-errors {
+        padding: 12px 15px;
+        margin-bottom: 18px;
+        background: #fff1f1;
+        border: 1px solid #f5c2c7;
+        border-radius: 8px;
+    }
+
+        .register-page .validation-summary-errors ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+    /* ==================== NÚT ĐĂNG KÝ ==================== */
+
+    .register-page .register-button {
+        position: relative;
+        width: 100%;
+        height: 52px;
+        margin-top: 8px;
+        background: #222;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        overflow: hidden;
+        transition: 0.3s;
+    }
+
+        .register-page .register-button:hover {
+            background: #c4a260;
+            color: #111;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(196, 162, 96, 0.3);
+        }
+
+        .register-page .register-button:active {
+            transform: scale(0.98);
+        }
+
+        /* Hiệu ứng ánh sáng trên nút */
+        .register-page .register-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            transform: skewX(-25deg);
+            transition: 0.6s;
+            pointer-events: none;
+        }
+
+        .register-page .register-button:hover::before {
+            left: 150%;
+        }
+
+        /* Khi đang gửi yêu cầu đăng ký */
+        .register-page .register-button:disabled {
+            background: #333;
+            color: white;
+            opacity: 0.7;
+            cursor: wait;
+            transform: none;
+        }
+
+    .register-page .loading-spinner {
+        display: inline-block;
+        width: 17px;
+        height: 17px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top-color: #c4a260;
+        border-radius: 50%;
+        vertical-align: middle;
+        margin-right: 8px;
+        animation: registerSpin 0.8s linear infinite;
+    }
+
+    /* ==================== LIÊN KẾT ĐĂNG NHẬP ==================== */
+
+    .register-page .register-login {
+        margin-top: 22px;
+        text-align: center;
+        color: #555;
+        font-size: 13px;
+    }
+
+        .register-page .register-login a {
+            color: #9b7b3d;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+            .register-page .register-login a:hover {
+                color: #222;
+                text-decoration: underline;
+            }
+
+/* ==================== HIỆU ỨNG CHUYỂN ĐỘNG ==================== */
+
+/* Hiệu ứng xuất hiện */
+@keyframes registerShow {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Ánh sáng chuyển động */
+@keyframes lightMove {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(-100px, 150px);
+    }
+}
+
+/* Ánh sáng lướt qua khẩu hiệu */
+@keyframes sloganShine {
+    0% {
+        left: -100%;
+    }
+
+    50%, 100% {
+        left: 150%;
+    }
+}
+
+/* Thanh vàng chuyển động */
+@keyframes lineMove {
+    from {
+        width: 60px;
+    }
+
+    to {
+        width: 120px;
+    }
+}
+
+/* Vòng xoay loading */
+@keyframes registerSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+/* Máy tính bảng */
+@media (max-width: 1024px) {
+    .register-page .register-left,
+    .register-page .register-right {
+        padding: 35px 30px;
+    }
+
+        .register-page .register-left h1 {
+            font-size: 30px;
+        }
+}
+
+/* Điện thoại */
+@media (max-width: 768px) {
+    .register-page {
+        padding: 20px 12px;
+    }
+
+        .register-page .register-container {
+            grid-template-columns: 1fr;
+        }
+
+        .register-page .register-left,
+        .register-page .register-right {
+            padding: 30px 25px;
+        }
+
+        .register-page .register-brand {
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        .register-page .register-left h1 {
+            font-size: 26px;
+        }
+
+        .register-page .register-right h2 {
+            font-size: 27px;
+        }
+
+        .register-page .register-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .register-page .register-slogan {
+            margin-top: 25px;
+        }
+
+            .register-page .register-slogan strong {
+                font-size: 30px;
+            }
+}
+
+/* Hạn chế chuyển động khi người dùng yêu cầu */
+@media (prefers-reduced-motion: reduce) {
+    .register-page *,
+    .register-page *::before,
+    .register-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

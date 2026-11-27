@@ -1,0 +1,289 @@
+﻿@model DUAN_THUEXE.ViewModels.DangKyViewModel
+
+@{
+    ViewData["Title"] = "Đăng ký";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet"
+      href="~/css/dangky.css"
+      asp-append-version="true" />
+
+<div class="register-page">
+
+    <div class="register-container">
+
+        <!-- Giới thiệu BIZBIKE -->
+        <div class="register-left">
+
+            <div class="register-brand">
+                BIZ<span>BIKE</span>
+            </div>
+
+            <div class="register-caption">
+                SẴN SÀNG CHO MỌI HÀNH TRÌNH
+            </div>
+
+            <h1>
+                Mỗi hành trình đều có
+                <span>một điểm bắt đầu.</span>
+            </h1>
+
+            <p>
+                Trở thành thành viên BIZBIKE và khám phá
+                những cung đường theo cách riêng của bạn.
+            </p>
+
+            <!-- Quyền lợi thành viên -->
+            <div class="register-benefits">
+
+                <div class="benefit-item">
+                    <span>01</span>
+                    Đặt xe nhanh chóng và dễ dàng
+                </div>
+
+                <div class="benefit-item">
+                    <span>02</span>
+                    Quản lý lịch sử thuê xe
+                </div>
+
+                <div class="benefit-item">
+                    <span>03</span>
+                    Ưu đãi dành riêng cho thành viên
+                </div>
+
+            </div>
+
+            <!-- Khẩu hiệu -->
+            <div class="register-slogan">
+                <span>THUÊ XE SỐ 1</span>
+                <strong>VIỆT NAM</strong>
+                <div class="slogan-line"></div>
+            </div>
+
+        </div>
+
+        <!-- Biểu mẫu đăng ký -->
+        <div class="register-right">
+
+            <div class="register-welcome">
+                BẮT ĐẦU HÀNH TRÌNH
+            </div>
+
+            <h2>Đăng ký tài khoản</h2>
+
+            <p class="register-description">
+                Điền thông tin để trở thành thành viên BIZBIKE.
+            </p>
+
+            <form asp-controller="TaiKhoan"
+                  asp-action="DangKy"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="register-error">
+                </div>
+
+                <!-- Thông tin cá nhân -->
+                <div class="register-section-title">
+                    THÔNG TIN CÁ NHÂN
+                </div>
+
+                <div class="register-group">
+
+                    <label asp-for="HoTen">
+                        Họ và tên <span>*</span>
+                    </label>
+
+                    <input asp-for="HoTen"
+                           placeholder="Nhập họ và tên"
+                           autocomplete="name"
+                           maxlength="100" />
+
+                    <span asp-validation-for="HoTen"
+                          class="register-error"></span>
+
+                </div>
+
+                <div class="register-row">
+
+                    <div class="register-group">
+
+                        <label asp-for="Sdt">
+                            Số điện thoại <span>*</span>
+                        </label>
+
+                        <input asp-for="Sdt"
+                               placeholder="Nhập số điện thoại"
+                               inputmode="numeric"
+                               maxlength="10"
+                               autocomplete="tel" />
+
+                        <span asp-validation-for="Sdt"
+                              class="register-error"></span>
+
+                    </div>
+
+                    <div class="register-group">
+
+                        <label asp-for="Cccd">
+                            CCCD <span>*</span>
+                        </label>
+
+                        <input asp-for="Cccd"
+                               placeholder="Nhập số CCCD"
+                               maxlength="12"
+                               inputmode="numeric" />
+
+                        <span asp-validation-for="Cccd"
+                              class="register-error"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="register-group">
+
+                    <label asp-for="Email">
+                        Email
+                    </label>
+
+                    <input asp-for="Email"
+                           type="email"
+                           placeholder="Nhập email (không bắt buộc)"
+                           autocomplete="email"
+                           maxlength="100" />
+
+                    <span asp-validation-for="Email"
+                          class="register-error"></span>
+
+                </div>
+
+                <!-- Thông tin tài khoản -->
+                <div class="register-section-title">
+                    THÔNG TIN TÀI KHOẢN
+                </div>
+
+                <div class="register-group">
+
+                    <label asp-for="TenDangNhap">
+                        Tên đăng nhập <span>*</span>
+                    </label>
+
+                    <input asp-for="TenDangNhap"
+                           placeholder="Tạo tên đăng nhập"
+                           autocomplete="username"
+                           maxlength="50" />
+
+                    <span asp-validation-for="TenDangNhap"
+                          class="register-error"></span>
+
+                </div>
+
+                <!-- Mật khẩu -->
+                <div class="register-group">
+
+                    <label asp-for="MatKhau">
+                        Mật khẩu <span>*</span>
+                    </label>
+
+                    <div class="register-password">
+
+                        <input asp-for="MatKhau"
+                               type="password"
+                               placeholder="Tạo mật khẩu"
+                               autocomplete="new-password"
+                               maxlength="100" />
+
+                        <button type="button"
+                                class="toggle-password"
+                                data-target="MatKhau">
+                            Hiện
+                        </button>
+
+                    </div>
+
+                    <!-- Thanh đánh giá độ mạnh mật khẩu -->
+                    <div class="password-strength">
+                        <div id="passwordStrength"></div>
+                    </div>
+
+                    <small id="strengthText"
+                           aria-live="polite"></small>
+
+                    <small class="password-note">
+                        Tối thiểu 8 ký tự, bao gồm chữ hoa,
+                        chữ thường, số, ký tự đặc biệt
+                        và không chứa khoảng trắng.
+                    </small>
+
+                    <span asp-validation-for="MatKhau"
+                          class="register-error"></span>
+
+                </div>
+
+                <!-- Xác nhận mật khẩu -->
+                <div class="register-group">
+
+                    <label asp-for="XacNhanMatKhau">
+                        Xác nhận mật khẩu <span>*</span>
+                    </label>
+
+                    <div class="register-password">
+
+                        <input asp-for="XacNhanMatKhau"
+                               type="password"
+                               placeholder="Nhập lại mật khẩu"
+                               autocomplete="new-password"
+                               maxlength="100" />
+
+                        <button type="button"
+                                class="toggle-password"
+                                data-target="XacNhanMatKhau">
+                            Hiện
+                        </button>
+
+                    </div>
+
+                    <!-- Kiểm tra mật khẩu có khớp không -->
+                    <small id="passwordMatch"
+                           aria-live="polite"></small>
+
+                    <span asp-validation-for="XacNhanMatKhau"
+                          class="register-error"></span>
+
+                </div>
+
+                <!-- Nút đăng ký -->
+                <button type="submit"
+                        class="register-button">
+                    Đăng ký tài khoản →
+                </button>
+
+                <div class="register-login">
+
+                    Bạn đã có tài khoản?
+
+                    <a asp-controller="TaiKhoan"
+                       asp-action="DangNhap">
+                        Đăng nhập ngay
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/dangky.js"
+            asp-append-version="true"></script>
+
+}

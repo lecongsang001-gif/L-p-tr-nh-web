@@ -1,0 +1,448 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: #101114;
+    color: #ffffff;
+}
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Menu bên trái */
+
+.admin-sidebar {
+    width: 255px;
+    min-height: 100vh;
+    background: #17181c;
+    border-right: 1px solid #303136;
+    padding: 25px 15px;
+    flex-shrink: 0;
+}
+
+.admin-logo {
+    font-size: 27px;
+    font-weight: 800;
+    padding: 5px 12px 25px;
+}
+
+    .admin-logo span {
+        color: #c4a260;
+    }
+
+    .admin-logo small {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 3px;
+        color: #999;
+        margin-top: 5px;
+    }
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 10px;
+    border-top: 1px solid #303136;
+}
+
+.profile-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #c4a260;
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.admin-profile strong {
+    font-size: 12px;
+}
+
+.admin-profile p {
+    margin: 5px 0 0;
+    font-size: 11px;
+    color: #999;
+}
+
+.sidebar-search {
+    margin: 15px 0 25px;
+}
+
+    .sidebar-search input {
+        width: 100%;
+        padding: 12px;
+        background: #24252a;
+        color: white;
+        border: 1px solid #37383d;
+        border-radius: 8px;
+        outline: none;
+    }
+
+.menu-title {
+    color: #85868c;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 15px 12px 10px;
+}
+
+.admin-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    margin-bottom: 5px;
+    color: #bcbec5;
+    font-size: 12px;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+    .admin-menu a span {
+        font-size: 19px;
+        width: 22px;
+        text-align: center;
+    }
+
+    .admin-menu a:hover {
+        color: #111;
+        background: #c4a260;
+    }
+
+.sidebar-bottom {
+    border-top: 1px solid #303136;
+    margin-top: 30px;
+    padding: 20px 12px;
+}
+
+    .sidebar-bottom a {
+        color: #c4a260;
+        text-decoration: none;
+        font-size: 12px;
+    }
+
+/* Nội dung chính */
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-header {
+    height: 70px;
+    background: #191a1f;
+    border-bottom: 1px solid #303136;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+    .header-left strong {
+        color: #fff;
+    }
+
+.header-divider {
+    color: #c4a260;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-user {
+    font-size: 12px;
+    color: #c4a260;
+}
+
+.logout-btn {
+    padding: 10px 16px;
+    background: #c4a260;
+    color: #111;
+    border: none;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-content {
+    padding: 28px;
+}
+
+/* Dashboard */
+
+.dashboard-heading {
+    margin-bottom: 25px;
+}
+
+    .dashboard-heading h1 {
+        font-size: 25px;
+        margin: 0 0 8px;
+    }
+
+    .dashboard-heading p {
+        font-size: 12px;
+        color: #999;
+    }
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dashboard-card {
+    background: #202126;
+    border: 1px solid #303136;
+    border-radius: 12px;
+    padding: 22px;
+    min-height: 130px;
+}
+
+    .dashboard-card h3 {
+        color: #aaa;
+        font-size: 12px;
+        font-weight: 500;
+        margin: 0 0 20px;
+    }
+
+.dashboard-number {
+    color: #c4a260;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.dashboard-note {
+    font-size: 11px;
+    color: #999;
+    margin-top: 10px;
+}
+
+.dashboard-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.dashboard-panel {
+    background: #202126;
+    border: 1px solid #303136;
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+}
+
+    .dashboard-panel h2 {
+        font-size: 16px;
+        margin: 0 0 25px;
+    }
+
+.vehicle-chart {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.donut-chart {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-center {
+    background: #202126;
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+    .donut-center strong {
+        font-size: 30px;
+    }
+
+    .donut-center span {
+        font-size: 11px;
+        color: #aaa;
+    }
+
+.chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.legend-item {
+    font-size: 12px;
+    color: #ccc;
+}
+
+    .legend-item strong {
+        display: block;
+        margin-top: 5px;
+        font-size: 18px;
+        color: #fff;
+    }
+
+.legend-color {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.ready {
+    background: #c4a260;
+}
+
+.rented {
+    background: #32a783;
+}
+
+.other {
+    background: #55565d;
+}
+
+/* Thông báo */
+
+.notification-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #33343a;
+}
+
+    .notification-item:last-child {
+        border-bottom: none;
+    }
+
+    .notification-item strong {
+        font-size: 12px;
+    }
+
+    .notification-item p {
+        font-size: 11px;
+        color: #999;
+        line-height: 1.7;
+    }
+
+.notification-number {
+    color: #c4a260;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+/* Bảng dữ liệu */
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .dashboard-table th {
+        color: #aaa;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #404147;
+    }
+
+    .dashboard-table td {
+        padding: 15px;
+        font-size: 12px;
+        border-bottom: 1px solid #303136;
+    }
+
+    .dashboard-table tbody tr:hover {
+        background: #292a30;
+    }
+
+.empty-message {
+    text-align: center;
+    color: #999;
+    padding: 25px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    background: #3e3524;
+    color: #d8b96c;
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-panels {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-wrapper {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .admin-header {
+        padding: 15px;
+        height: auto;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .admin-content {
+        padding: 15px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vehicle-chart {
+        flex-direction: column;
+    }
+
+    .dashboard-panel {
+        overflow-x: auto;
+    }
+}

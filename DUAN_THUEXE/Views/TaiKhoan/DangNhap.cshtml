@@ -1,0 +1,496 @@
+﻿@model DUAN_THUEXE.ViewModels.DangNhapViewModel
+
+@{
+    ViewData["Title"] = "Đăng nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Khu vực đăng nhập */
+    .login-page {
+        min-height: calc(100vh - 100px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 50px 20px;
+        background: #f7f5f1;
+    }
+
+    /* Khung đăng nhập */
+    .login-page .login-container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        width: 100%;
+        max-width: 1100px;
+        min-height: 580px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(0,0,0,0.12);
+        animation: showLogin 0.7s ease;
+    }
+
+    /* Phần giới thiệu bên trái */
+    .login-page .login-left {
+        grid-column: 1;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 45px;
+        background: #191919;
+        color: white;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    .login-page .login-left::before {
+        content: "";
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: rgba(196,162,96,0.10);
+        top: -140px;
+        right: -120px;
+        z-index: -1;
+    }
+
+    .login-page .login-left::after {
+        content: "";
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        border: 1px solid rgba(196,162,96,0.25);
+        bottom: -150px;
+        left: -100px;
+        z-index: -1;
+    }
+
+    .login-page .login-brand {
+        font-size: 36px;
+        font-weight: 800;
+        font-style: italic;
+        margin-bottom: 35px;
+        letter-spacing: -1px;
+    }
+
+    .login-page .login-brand span {
+        color: #c4a260;
+    }
+
+    .login-page .login-left h1 {
+        font-size: 34px;
+        font-weight: 800;
+        line-height: 1.45;
+        margin: 0 0 20px;
+    }
+
+    .login-page .login-left h1 span {
+        color: #c4a260;
+    }
+
+    .login-page .login-left p {
+        color: #bdbdbd;
+        font-size: 14px;
+        line-height: 1.9;
+        margin-bottom: 20px;
+    }
+
+    /* Khu vực xe chạy */
+    .login-page .login-bike-area {
+        position: relative;
+        width: 100%;
+        height: 165px;
+        margin-top: 20px;
+        overflow: hidden;
+        background: #151419;
+        border-radius: 12px;
+    }
+
+    .login-page .login-bike-running {
+        position: absolute;
+        width: 230px;
+        left: 0;
+        bottom: 12px;
+        animation: xeChay 6s linear infinite;
+    }
+
+    .login-page .login-bike-running img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* Phần form bên phải */
+    .login-page .login-right {
+        grid-column: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+        padding: 50px;
+        background: white;
+    }
+
+    .login-page .login-welcome {
+        color: #b99a5a;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    .login-page .login-title {
+        font-size: 32px;
+        font-weight: 800;
+        color: #222;
+        margin-bottom: 12px;
+    }
+
+    .login-page .login-description {
+        font-size: 13px;
+        color: #777;
+        margin-bottom: 30px;
+        line-height: 1.7;
+    }
+
+    /* Các ô nhập */
+    .login-page .login-group {
+        margin-bottom: 22px;
+    }
+
+    .login-page .login-group label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 9px;
+    }
+
+    .login-page .login-input {
+        width: 100%;
+        height: 50px;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 9px;
+        outline: none;
+        background: #fafafa;
+        color: #222;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .login-page .login-input:focus {
+        border-color: #c4a260;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(196,162,96,0.12);
+    }
+
+    /* Hiện và ẩn mật khẩu */
+    .login-page .password-box {
+        position: relative;
+    }
+
+    .login-page .password-box .login-input {
+        padding-right: 75px;
+    }
+
+    .login-page .show-password {
+        position: absolute;
+        top: 50%;
+        right: 15px;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: #b99a5a;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    /* Nút đăng nhập */
+    .login-page .login-button {
+        width: 100%;
+        height: 52px;
+        margin-top: 5px;
+        border: none;
+        border-radius: 9px;
+        background: #222;
+        color: white;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .login-page .login-button:hover {
+        background: #c4a260;
+        color: #111;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(196,162,96,0.25);
+    }
+
+    /* Đăng ký */
+    .login-page .login-register {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 13px;
+        color: #555;
+    }
+
+    .login-page .login-register a {
+        color: #b99a5a;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    .login-page .login-register a:hover {
+        text-decoration: underline;
+    }
+
+    /* Thông báo lỗi */
+    .login-page .login-error {
+        display: block;
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    /* Hiệu ứng mở trang */
+    @@keyframes showLogin {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Hiệu ứng xe chạy từ trái sang phải */
+    @@keyframes xeChay {
+        from {
+            left: -240px;
+        }
+
+        to {
+            left: 100%;
+        }
+    }
+
+    /* Giao diện điện thoại */
+    @@media (max-width: 768px) {
+        .login-page {
+            padding: 20px 12px;
+        }
+
+        .login-page .login-container {
+            grid-template-columns: 1fr;
+            min-height: auto;
+        }
+
+        .login-page .login-left {
+            grid-column: 1;
+            padding: 35px 25px;
+        }
+
+        .login-page .login-right {
+            grid-column: 1;
+            padding: 35px 25px;
+        }
+
+        .login-page .login-left h1 {
+            font-size: 25px;
+        }
+
+        .login-page .login-brand {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .login-page .login-title {
+            font-size: 27px;
+        }
+
+        .login-page .login-bike-area {
+            height: 130px;
+        }
+
+        .login-page .login-bike-running {
+            width: 180px;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .login-page .login-container,
+        .login-page .login-bike-running {
+            animation: none;
+        }
+
+        .login-page .login-bike-running {
+            left: 10%;
+        }
+    }
+</style>
+
+<div class="login-page">
+
+    <div class="login-container">
+
+        <!-- Giới thiệu BIZBIKE -->
+        <div class="login-left">
+
+            <div class="login-brand">
+                BIZ<span>BIKE</span>
+            </div>
+
+            <h1>
+                Khám phá hành trình
+                <span>theo cách của bạn.</span>
+            </h1>
+
+            <p>
+                Đồng hành cùng BIZBIKE trên mọi cung đường.
+                Thuê xe nhanh chóng, tiện lợi và an toàn
+                cho những chuyến đi của bạn.
+            </p>
+
+            <div class="login-slogan">
+                <span>THUÊ XE SỐ 1</span>
+                <strong>VIỆT NAM</strong>
+                <div class="slogan-line"></div>
+            </div>
+
+        </div>
+
+        <!-- Form đăng nhập -->
+        <div class="login-right">
+
+            <div class="login-welcome">
+                CHÀO MỪNG TRỞ LẠI
+            </div>
+
+            <h2 class="login-title">
+                Đăng nhập
+            </h2>
+
+            <p class="login-description">
+                Đăng nhập để tiếp tục hành trình cùng BIZBIKE.
+            </p>
+
+            @if (TempData["ThongBao"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["ThongBao"]
+                </div>
+            }
+
+            <form asp-area=""
+                  asp-controller="TaiKhoan"
+                  asp-action="DangNhap"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="login-error">
+                </div>
+
+                <div class="login-group">
+
+                    <label asp-for="TenDangNhap">
+                        Tên đăng nhập
+                    </label>
+
+                    <input asp-for="TenDangNhap"
+                           class="login-input"
+                           placeholder="Nhập tên đăng nhập"
+                           autocomplete="username" />
+
+                    <span asp-validation-for="TenDangNhap"
+                          class="login-error"></span>
+
+                </div>
+
+                <div class="login-group">
+
+                    <label asp-for="MatKhau">
+                        Mật khẩu
+                    </label>
+
+                    <div class="password-box">
+
+                        <input asp-for="MatKhau"
+                               type="password"
+                               class="login-input"
+                               placeholder="Nhập mật khẩu"
+                               autocomplete="current-password" />
+
+                        <button type="button"
+                                class="show-password"
+                                id="togglePassword">
+                            Hiện
+                        </button>
+
+                    </div>
+
+                    <span asp-validation-for="MatKhau"
+                          class="login-error"></span>
+
+                </div>
+
+                <button type="submit"
+                        class="login-button">
+                    Đăng nhập →
+                </button>
+
+                <div class="login-register">
+
+                    Bạn chưa có tài khoản?
+
+                    <a asp-area=""
+                       asp-controller="TaiKhoan"
+                       asp-action="DangKy">
+                        Đăng ký ngay
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const togglePassword = document.getElementById("togglePassword");
+        const passwordInput = document.getElementById("MatKhau");
+
+        if (togglePassword && passwordInput) {
+
+            togglePassword.addEventListener("click", function () {
+
+                if (passwordInput.type === "password") {
+                    passwordInput.type = "text";
+                    togglePassword.textContent = "Ẩn";
+                }
+                else {
+                    passwordInput.type = "password";
+                    togglePassword.textContent = "Hiện";
+                }
+
+            });
+        }
+    </script>
+}
