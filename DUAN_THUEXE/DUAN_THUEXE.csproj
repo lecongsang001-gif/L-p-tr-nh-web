@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <NuGetAudit>false</NuGetAudit>
+    <UserSecretsId>f8252149-d807-46da-9331-bfd7b9f341c2</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

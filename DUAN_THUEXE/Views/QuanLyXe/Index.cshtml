@@ -1,0 +1,136 @@
+﻿@model DUAN_THUEXE.ViewModels.QuanLyXeDanhSachViewModel
+@{
+    ViewData["Title"] = "Quản lý xe";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<link rel="stylesheet" href="~/css/quanlyxe.css" asp-append-version="true" />
+<section class="qlx" data-qlx-page="list">
+    <div class="qlx-heading">
+        <div>
+            <div class="qlx-breadcrumb"><a asp-controller="Dashboard" asp-action="Index">Tổng quan</a><span>/</span><strong>Quản lý xe</strong></div>
+            <h1>Quản lý phương tiện</h1>
+            <p>Theo dõi đội xe, cập nhật thông tin và trạng thái kinh doanh.</p>
+        </div>
+        <a class="qlx-btn qlx-btn-primary" asp-action="Them"><span aria-hidden="true">＋</span> Thêm xe mới</a>
+    </div>
+
+    @if (TempData["ThanhCong"] is string tc)
+    {
+        <div class="qlx-flash qlx-flash-success" role="status">✓ @tc <button type="button" class="qlx-close-flash" aria-label="Đóng thông báo">×</button></div>
+    }
+    @if (TempData["Loi"] is string loi)
+    {
+        <div class="qlx-flash qlx-flash-error" role="alert">! @loi <button type="button" class="qlx-close-flash" aria-label="Đóng thông báo">×</button></div>
+    }
+
+    <div class="qlx-stats" aria-label="Tình trạng đội xe">
+        <a class="qlx-stat @(string.IsNullOrEmpty(Model.TrangThai) ? "qlx-stat-selected" : "")" asp-action="Index" asp-route-tuKhoa="@Model.TuKhoa">
+            <span class="qlx-stat-name">Tất cả xe</span><strong>@Model.TongTatCa</strong><small>Toàn bộ phương tiện</small>
+        </a>
+        <a class="qlx-stat @(Model.TrangThai == "Sẵn sàng" ? "qlx-stat-selected" : "")" asp-action="Index" asp-route-trangThai="Sẵn sàng" asp-route-tuKhoa="@Model.TuKhoa">
+            <span class="qlx-stat-name"><i class="qlx-dot ready"></i>Sẵn sàng</span><strong>@Model.SoSanSang</strong><small>Có thể cho thuê</small>
+        </a>
+        <a class="qlx-stat @(Model.TrangThai == "Đang thuê" ? "qlx-stat-selected" : "")" asp-action="Index" asp-route-trangThai="Đang thuê" asp-route-tuKhoa="@Model.TuKhoa">
+            <span class="qlx-stat-name"><i class="qlx-dot rented"></i>Đang thuê</span><strong>@Model.SoDangThue</strong><small>Đang bàn giao cho khách</small>
+        </a>
+        <a class="qlx-stat @(Model.TrangThai == "Bảo dưỡng" ? "qlx-stat-selected" : "")" asp-action="Index" asp-route-trangThai="Bảo dưỡng" asp-route-tuKhoa="@Model.TuKhoa">
+            <span class="qlx-stat-name"><i class="qlx-dot repair"></i>Bảo dưỡng</span><strong>@Model.SoBaoDuong</strong><small>Chưa sẵn sàng</small>
+        </a>
+        <a class="qlx-stat @(Model.TrangThai == "Ngừng cho thuê" ? "qlx-stat-selected" : "")" asp-action="Index" asp-route-trangThai="Ngừng cho thuê" asp-route-tuKhoa="@Model.TuKhoa">
+            <span class="qlx-stat-name"><i class="qlx-dot stopped"></i>Ngừng cho thuê</span><strong>@Model.SoNgung</strong><small>Tạm ẩn khỏi danh sách thuê</small>
+        </a>
+    </div>
+
+    <div class="qlx-panel">
+        <div class="qlx-panel-top">
+            <div><h2>Danh sách xe</h2><p>Đang hiển thị <strong>@Model.DanhSach.Count</strong> / <strong>@Model.TongXe</strong> kết quả phù hợp</p></div>
+            <a class="qlx-btn qlx-btn-outline" asp-action="Index" aria-label="Làm mới danh sách">↻ <span>Làm mới</span></a>
+        </div>
+        <form asp-action="Index" method="get" class="qlx-search-form" id="qlxFilterForm">
+            <div class="qlx-search-box"><span aria-hidden="true">⌕</span><input id="qlxKeyword" name="tuKhoa" value="@Model.TuKhoa" type="search" autocomplete="off" placeholder="Tìm mã xe, tên xe, biển số hoặc hãng..." aria-label="Từ khóa tìm kiếm" /></div>
+            <select name="trangThai" id="qlxStatus" aria-label="Lọc trạng thái">
+                <option value="">Tất cả trạng thái</option>
+                @foreach (var tt in new[] { "Sẵn sàng", "Đang thuê", "Bảo dưỡng", "Ngừng cho thuê" })
+                {
+                    if (Model.TrangThai == tt)
+                    {
+                        <option value="@tt" selected>@tt</option>
+                    }
+                    else
+                    {
+                        <option value="@tt">@tt</option>
+                    }
+                }
+            </select>
+            <button type="submit" class="qlx-btn qlx-btn-primary">Tìm kiếm</button>
+            <a asp-action="Index" class="qlx-btn qlx-btn-muted">Xóa lọc</a>
+        </form>
+        <div class="qlx-table-scroll">
+            <table class="qlx-table">
+                <thead><tr><th>PHƯƠNG TIỆN</th><th>BIỂN SỐ</th><th>HÃNG / LOẠI</th><th>GIÁ MỖI NGÀY</th><th>TRẠNG THÁI</th><th class="qlx-align-right">THAO TÁC</th></tr></thead>
+                <tbody>
+                    @foreach (var xe in Model.DanhSach)
+                    {
+                        var anh = string.IsNullOrWhiteSpace(xe.HinhAnh) ? "/images/xe-mac-dinh.svg" :
+                            (xe.HinhAnh.StartsWith("/") ? xe.HinhAnh : "/images/" + xe.HinhAnh);
+                        var statusCss = xe.TrangThai switch { "Sẵn sàng" => "ready", "Đang thuê" => "rented", "Bảo dưỡng" => "repair", "Ngừng cho thuê" => "stopped", _ => "other" };
+                        <tr>
+                            <td><div class="qlx-vehicle"><img src="@anh" alt="Ảnh @xe.TenXe" loading="lazy" onerror="this.style.visibility='hidden'" /><div><strong>@xe.TenXe</strong><small>Mã: @xe.MaXe</small></div></div></td>
+                            <td><span class="qlx-license">@xe.BienSo</span></td>
+                            <td>@xe.TenHang<small class="qlx-small-line">@xe.LoaiXeMay</small></td>
+                            <td class="qlx-price">@(xe.GiaTheoNgay.HasValue ? xe.GiaTheoNgay.Value.ToString("N0") + " đ" : "Chưa có giá")</td>
+                            <td><span class="qlx-status @statusCss"><i class="qlx-dot @statusCss"></i>@xe.TrangThai</span></td>
+                            <td>
+                                <div class="qlx-actions">
+                                    <a class="qlx-icon-btn" asp-action="Sua" asp-route-id="@xe.MaXe" title="Chỉnh sửa @xe.TenXe" aria-label="Chỉnh sửa @xe.TenXe">✎ <span>Sửa</span></a>
+                                    @if (xe.TrangThai == "Ngừng cho thuê")
+                                    {
+                                        <form method="post" asp-action="MoLaiChoThue" asp-route-id="@xe.MaXe" class="qlx-post-form" data-qlx-confirm="Mở lại cho thuê" data-qlx-description="Xe sẽ chuyển sang trạng thái Sẵn sàng. Hãy chắc chắn xe đạt điều kiện an toàn kỹ thuật." data-qlx-submit="Mở lại">
+                                            @Html.AntiForgeryToken()
+                                            <button class="qlx-icon-btn qlx-action-restore" type="submit" title="Mở lại @xe.TenXe">↻ <span>Mở lại</span></button>
+                                        </form>
+                                    }
+                                    else if (xe.TrangThai != "Đang thuê")
+                                    {
+                                        <form method="post" asp-action="NgungChoThue" asp-route-id="@xe.MaXe" class="qlx-post-form" data-qlx-confirm="Ngừng cho thuê" data-qlx-description="Xe sẽ không xuất hiện trong danh sách có thể thuê. Lịch sử đơn thuê và hợp đồng được giữ nguyên." data-qlx-submit="Ngừng cho thuê">
+                                            @Html.AntiForgeryToken()
+                                            <button class="qlx-icon-btn qlx-action-danger" type="submit" title="Ngừng cho thuê @xe.TenXe">⊘ <span>Ngừng</span></button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+
+                                        <span class="qlx-action-locked" title="Chỉ đổi trạng thái sau khi hoàn tất nghiệp vụ trả xe">Đang thuê</span>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.DanhSach.Any())
+                    {
+                        <tr><td colspan="6" class="qlx-empty"><div class="qlx-empty-icon">⌕</div><strong>Không tìm thấy xe phù hợp</strong><p>Thử thay đổi từ khóa hoặc xóa bộ lọc.</p><a class="qlx-btn qlx-btn-outline" asp-action="Index">Xem tất cả xe</a></td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="qlx-panel-bottom">
+            <span>Trang @Model.Trang / @Math.Max(1, Model.TongTrang)</span>
+            @if (Model.TongTrang > 1)
+            {
+                <nav class="qlx-pagination" aria-label="Phân trang danh sách xe">
+                    <a class="@(Model.Trang == 1 ? "qlx-disabled" : "")" asp-action="Index" asp-route-trang="@(Model.Trang - 1)" asp-route-tuKhoa="@Model.TuKhoa" asp-route-trangThai="@Model.TrangThai" aria-label="Trang trước">‹</a>
+                    @for (int i = Math.Max(1, Model.Trang - 2); i <= Math.Min(Model.TongTrang, Model.Trang + 2); i++)
+                    {
+                        <a class="@(i == Model.Trang ? "active" : "")" asp-action="Index" asp-route-trang="@i" asp-route-tuKhoa="@Model.TuKhoa" asp-route-trangThai="@Model.TrangThai" aria-current="@(i == Model.Trang ? "page" : null)">@i</a>
+                    }
+                    <a class="@(Model.Trang == Model.TongTrang ? "qlx-disabled" : "")" asp-action="Index" asp-route-trang="@(Model.Trang + 1)" asp-route-tuKhoa="@Model.TuKhoa" asp-route-trangThai="@Model.TrangThai" aria-label="Trang sau">›</a>
+                </nav>
+            }
+        </div>
+    </div>
+    <dialog id="qlxConfirmDialog" class="qlx-dialog" aria-labelledby="qlxConfirmTitle" aria-describedby="qlxConfirmDesc">
+        <div class="qlx-dialog-icon">!</div><h2 id="qlxConfirmTitle">Xác nhận thao tác</h2><p id="qlxConfirmDesc"></p>
+        <div class="qlx-dialog-actions"><button type="button" class="qlx-btn qlx-btn-muted" id="qlxCancel">Hủy bỏ</button><button type="button" class="qlx-btn qlx-btn-primary" id="qlxConfirm">Xác nhận</button></div>
+    </dialog>
+</section>
+<script src="~/js/quanlyxe.js" asp-append-version="true" defer></script>

@@ -1,4 +1,5 @@
-﻿@model List<DUAN_THUEXE.ViewModels.XeViewModel>
+﻿@inject DUAN_THUEXE.Services.GiaThueService GiaThueService
+@model List<DUAN_THUEXE.ViewModels.XeViewModel>
 @{
     ViewData["Title"] = "Thuê xe";
     int soNgay = ViewBag.SoNgay ?? 1;
@@ -8,6 +9,7 @@
 }
 
 <div class="rent-page">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <div class="rent-container">
 
         <h1 class="rent-title">Thuê xe máy</h1>
@@ -76,7 +78,7 @@
                                     <p class="price">@xe.GiaTheoNgay.ToString("N0")đ <span>/ ngày</span></p>
                                     @if (soNgay > 1)
                                     {
-                                        <p class="total">Tổng @soNgay ngày: <strong>@((xe.GiaTheoNgay * soNgay).ToString("N0"))đ</strong></p>
+                                        <p class="total">Tổng @soNgay ngày: <strong>@((GiaThueService.TinhTongTien(soNgay, xe.GiaTheoNgay, xe.GiaTheoTuan, xe.GiaTheoThang)).ToString("N0"))đ</strong></p>
                                     }
                                     <p class="total">Tiền cọc: @xe.TienCoc.ToString("N0")đ</p>
                                 </div>

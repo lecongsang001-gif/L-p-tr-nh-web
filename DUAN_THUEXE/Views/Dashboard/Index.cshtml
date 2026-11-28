@@ -1,0 +1,214 @@
+@model DUAN_THUEXE.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Tổng quan";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    int xeKhac = Math.Max(
+        0,
+        Model.TongXe - Model.XeSanSang - Model.XeDangThue
+    );
+
+    double tyLeSanSang = Model.TongXe > 0
+        ? (double)Model.XeSanSang / Model.TongXe * 100
+        : 0;
+
+    double tyLeDangThue = Model.TongXe > 0
+        ? (double)Model.XeDangThue / Model.TongXe * 100
+        : 0;
+
+    double mocSanSang = tyLeSanSang;
+    double mocDangThue = tyLeSanSang + tyLeDangThue;
+
+    string mauBieuDo = string.Format(
+        System.Globalization.CultureInfo.InvariantCulture,
+        "conic-gradient(#c4a260 0% {0}%, #32a783 {0}% {1}%, #55565d {1}% 100%)",
+        mocSanSang,
+        mocDangThue
+    );
+}
+
+<div class="dashboard-heading">
+    <h1>Tổng quan hệ thống</h1>
+    <p>Theo dõi hoạt động kinh doanh và quản lý thuê xe BIZBIKE</p>
+</div>
+
+<!-- Các ô thống kê -->
+
+<div class="dashboard-grid">
+
+    <div class="dashboard-card">
+        <h3>Tổng số xe</h3>
+        <div class="dashboard-number">@Model.TongXe</div>
+        <div class="dashboard-note">Tổng số xe trong hệ thống</div>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Xe sẵn sàng</h3>
+        <div class="dashboard-number">@Model.XeSanSang</div>
+        <div class="dashboard-note">Xe có thể cho thuê</div>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Xe đang thuê</h3>
+        <div class="dashboard-number">@Model.XeDangThue</div>
+        <div class="dashboard-note">Xe đang được sử dụng</div>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Đơn chờ xác nhận</h3>
+        <div class="dashboard-number">@Model.DonChoXacNhan</div>
+        <div class="dashboard-note">Đơn cần Admin xử lý</div>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Tổng đơn thuê</h3>
+        <div class="dashboard-number">@Model.TongDonThue</div>
+        <div class="dashboard-note">Đơn thuê đã được tạo</div>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Tổng khách hàng</h3>
+        <div class="dashboard-number">@Model.TongKhachHang</div>
+        <div class="dashboard-note">Khách hàng trong hệ thống</div>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Tổng hợp đồng</h3>
+        <div class="dashboard-number">@Model.TongHopDong</div>
+        <div class="dashboard-note">Hợp đồng đã lập</div>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Doanh thu thực thu</h3>
+        <div class="dashboard-number">—</div>
+        <div class="dashboard-note">Sẽ tích hợp từ bảng thanh toán</div>
+    </div>
+
+</div>
+
+<!-- Biểu đồ và thông báo -->
+
+<div class="dashboard-panels">
+
+    <div class="dashboard-panel">
+
+        <h2>Thống kê tình trạng xe</h2>
+
+        <div class="vehicle-chart">
+
+            <div class="donut-chart"
+                 style="background:@mauBieuDo">
+
+                <div class="donut-center">
+                    <strong>@Model.TongXe</strong>
+                    <span>Tổng số xe</span>
+                </div>
+
+            </div>
+
+            <div class="chart-legend">
+
+                <div class="legend-item">
+                    <span class="legend-color ready"></span>
+                    Xe sẵn sàng
+                    <strong>@Model.XeSanSang</strong>
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-color rented"></span>
+                    Xe đang thuê
+                    <strong>@Model.XeDangThue</strong>
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-color other"></span>
+                    Trạng thái khác
+                    <strong>@xeKhac</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="dashboard-panel">
+
+        <h2>Thông tin cần chú ý</h2>
+
+        <div class="notification-item">
+            <strong>Đơn chờ xác nhận</strong>
+            <div class="notification-number">
+                @Model.DonChoXacNhan
+            </div>
+            <p>Cần kiểm tra thông tin và lịch thuê xe.</p>
+        </div>
+
+        <div class="notification-item">
+            <strong>Xe chưa sẵn sàng</strong>
+            <div class="notification-number">
+                @(Model.TongXe - Model.XeSanSang)
+            </div>
+            <p>Gồm xe đang thuê và các trạng thái khác.</p>
+        </div>
+
+        <div class="notification-item">
+            <strong>Quản lý vận hành</strong>
+            <p>
+                Theo dõi xác nhận đơn, hợp đồng,
+                bàn giao xe, trả xe và thanh toán.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Đơn thuê gần đây -->
+
+<div class="dashboard-panel">
+
+    <h2>Đơn thuê gần đây</h2>
+
+    <table class="dashboard-table">
+
+        <thead>
+            <tr>
+                <th>Mã đơn</th>
+                <th>Mã khách hàng</th>
+                <th>Ngày đặt</th>
+                <th>Trạng thái</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var don in Model.DonGanDay)
+            {
+                <tr>
+                    <td>@don.MaDon</td>
+                    <td>@don.MaKhachHang</td>
+                    <td>@don.NgayDat.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <span class="status-badge">
+                            @don.TrangThai
+                        </span>
+                    </td>
+                </tr>
+            }
+
+            @if (!Model.DonGanDay.Any())
+            {
+                <tr>
+                    <td colspan="4" class="empty-message">
+                        Chưa có đơn thuê nào.
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

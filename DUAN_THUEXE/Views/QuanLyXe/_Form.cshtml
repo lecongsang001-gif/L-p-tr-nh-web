@@ -1,0 +1,52 @@
+﻿@model DUAN_THUEXE.ViewModels.QuanLyXeFormViewModel
+@{
+    bool laSua = (bool)(ViewData["LaSua"] ?? false);
+    var anh = string.IsNullOrWhiteSpace(Model.HinhAnhHienTai) ? "/images/xe-mac-dinh.svg" : (Model.HinhAnhHienTai.StartsWith("/") ? Model.HinhAnhHienTai : "/images/" + Model.HinhAnhHienTai);
+}
+<div asp-validation-summary="ModelOnly" class="qlx-validation"></div>
+<div class="qlx-form-layout">
+    <div class="qlx-form-main">
+        <section class="qlx-form-section">
+            <div class="qlx-section-title"><span>01</span><div><h2>Thông tin phương tiện</h2><p>Thông tin nhận diện xe trong hệ thống.</p></div></div>
+            <div class="qlx-grid">
+                <div class="qlx-field"><label asp-for="MaXe"></label><input asp-for="MaXe" readonly="@laSua" placeholder="Ví dụ: XE001" /><span asp-validation-for="MaXe"></span></div>
+                <div class="qlx-field"><label asp-for="BienSo"></label><input asp-for="BienSo" placeholder="Ví dụ: 29A1-12345" /><span asp-validation-for="BienSo"></span></div>
+                <div class="qlx-field full"><label asp-for="TenXe"></label><input asp-for="TenXe" placeholder="Ví dụ: Honda Vision" /><span asp-validation-for="TenXe"></span></div>
+                <div class="qlx-field"><label asp-for="TenHang"></label><input asp-for="TenHang" placeholder="Honda, Yamaha..." /><span asp-validation-for="TenHang"></span></div>
+                <div class="qlx-field"><label asp-for="LoaiXeMay"></label><select asp-for="LoaiXeMay"><option value="">Chọn loại xe</option><option value="Xe ga">Xe ga</option><option value="Xe số">Xe số</option><option value="Xe côn tay">Xe côn tay</option><option value="Xe điện">Xe điện</option></select><span asp-validation-for="LoaiXeMay"></span></div>
+                <div class="qlx-field"><label asp-for="PhanKhoi"></label><input asp-for="PhanKhoi" type="number" min="1" max="3000" /><span asp-validation-for="PhanKhoi"></span></div>
+                <div class="qlx-field"><label asp-for="NamSanXuat"></label><input asp-for="NamSanXuat" type="number" min="1900" max="2100" /><span asp-validation-for="NamSanXuat"></span></div>
+                <div class="qlx-field"><label asp-for="MauSac"></label><input asp-for="MauSac" placeholder="Đen, trắng, đỏ..." /><span asp-validation-for="MauSac"></span></div>
+                <div class="qlx-field"><label asp-for="TrangThai"></label><select asp-for="TrangThai"><option value="Sẵn sàng">Sẵn sàng</option><option value="Bảo dưỡng">Bảo dưỡng</option><option value="Ngừng cho thuê">Ngừng cho thuê</option>@if (Model.TrangThai == "Đang thuê") {
+                    <option value="Đang thuê">Đang thuê (do quy trình đơn điều khiển)</option>
+                }
+            </select><span asp-validation-for="TrangThai"></span></div>
+            <div class="qlx-field full"><label asp-for="MoTa"></label><textarea asp-for="MoTa" rows="4" placeholder="Mô tả tình trạng, đặc điểm và lưu ý của xe..." maxlength="500"></textarea><div class="qlx-input-note"><span asp-validation-for="MoTa"></span><small id="qlxDescriptionCount">0 / 500</small></div></div>
+        </div>
+    </section>
+    <section class="qlx-form-section">
+        <div class="qlx-section-title"><span>02</span><div><h2>Bảng giá &amp; tiền cọc</h2><p>Nhập giá/ngày: tuần giảm 5% (7 ngày), tháng giảm 10% (30 ngày), cọc mặc định bằng 3 ngày. Có thể sửa từng ô. Khi lưu, giá thực tế sẽ được ghi vào SQL Server và hiển thị cho khách hàng.</p></div></div>
+        <div class="qlx-grid">
+            <div class="qlx-field"><label asp-for="GiaTheoNgay"></label><div class="qlx-money"><input asp-for="GiaTheoNgay" type="number" min="1" step="1" /><span>VNĐ</span></div><span asp-validation-for="GiaTheoNgay"></span></div>
+            <div class="qlx-field"><label asp-for="GiaTheoTuan"></label><div class="qlx-money"><input asp-for="GiaTheoTuan" type="number" min="1" step="1" /><span>VNĐ</span></div><span asp-validation-for="GiaTheoTuan"></span></div>
+            <div class="qlx-field"><label asp-for="GiaTheoThang"></label><div class="qlx-money"><input asp-for="GiaTheoThang" type="number" min="1" step="1" /><span>VNĐ</span></div><span asp-validation-for="GiaTheoThang"></span></div>
+            <div class="qlx-field"><label asp-for="TienCoc"></label><div class="qlx-money"><input asp-for="TienCoc" type="number" min="0" step="1" /><span>VNĐ</span></div><span asp-validation-for="TienCoc"></span></div>
+            <div class="qlx-field full" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+                <small id="qlxPriceHint" role="status" aria-live="polite" style="color:#c4a260;">Giá tuần = 7 ngày − 5%; giá tháng = 30 ngày − 10%; tiền cọc = 3 ngày. Có thể sửa từng ô.</small>
+                <button type="button" id="qlxRecalculatePrices" class="qlx-btn qlx-btn-muted">↻ Tính lại theo giá ngày</button>
+            </div>
+        </div>
+    </section>
+</div>
+<aside class="qlx-form-aside">
+    <section class="qlx-form-section">
+        <div class="qlx-section-title"><span>03</span><div><h2>Hình ảnh xe</h2><p>Ảnh đại diện hiển thị cho khách hàng.</p></div></div>
+        <div class="qlx-photo-wrap"><img id="qlxImagePreview" src="@anh" alt="Xem trước ảnh xe" /><div class="qlx-image-overlay">Ảnh xem trước</div></div>
+        <label for="AnhMoi" class="qlx-upload-btn">↑ Chọn hình ảnh mới</label>
+        <input asp-for="AnhMoi" class="qlx-hidden-file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+        <span asp-validation-for="AnhMoi"></span><small class="qlx-photo-hint" id="qlxFileInfo">JPG, PNG, WEBP • tối đa 5MB. @((laSua) ? "Không chọn ảnh mới để giữ ảnh cũ." : "")</small>
+    </section>
+    <div class="qlx-help-box"><strong>ⓘ Lưu ý nghiệp vụ</strong><p>Xe đang thuê không thể tự đổi trạng thái bằng biểu mẫu. Việc bàn giao và trả xe sẽ thực hiện ở phần quản lý đơn thuê.</p></div>
+</aside>
+</div>
+<div class="qlx-form-actions"><a class="qlx-btn qlx-btn-muted" asp-action="Index" data-qlx-leave>← Quay lại danh sách</a><button class="qlx-btn qlx-btn-primary" type="submit" id="qlxSaveButton">✓ @(laSua ? "Lưu thay đổi" : "Thêm xe mới")</button></div>

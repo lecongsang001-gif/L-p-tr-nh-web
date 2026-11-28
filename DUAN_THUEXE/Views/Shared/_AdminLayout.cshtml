@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - BIZBIKE Admin</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet"
+          href="~/css/admin.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <aside class="admin-sidebar">
+
+            <div class="admin-logo">
+                BIZ<span>BIKE</span>
+                <small>ADMIN PANEL</small>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-avatar">
+                    A
+                </div>
+
+                <div>
+                    <strong>@User.Identity?.Name</strong>
+                    <p>Quản trị viên</p>
+                </div>
+            </div>
+
+            <div class="sidebar-search">
+                <input type="text"
+                       id="menuSearch"
+                       placeholder="Tìm chức năng..." />
+            </div>
+
+            <div class="menu-title">BẢNG ĐIỀU KHIỂN</div>
+
+            <nav class="admin-menu">
+
+                <a asp-area=""
+                   asp-controller="Dashboard"
+                   asp-action="Index">
+                    <span>▦</span> Tổng quan
+                </a>
+
+                <a asp-area=""
+                   asp-controller="QuanLyXe"
+                   asp-action="Index">
+                    <span>▣</span> Quản lý xe
+                </a>
+
+                <a asp-area=""
+                   asp-controller="QuanLyGia"
+                   asp-action="Index">
+                    <span>◈</span> Bảng giá thuê
+                </a>
+
+                <a asp-area=""
+                   asp-controller="QuanLyDon"
+                   asp-action="Index">
+                    <span>▤</span> Đơn thuê xe
+                </a>
+
+                <a asp-area=""
+                   asp-controller="HopDong"
+                   asp-action="Index">
+                    <span>▧</span> Hợp đồng
+                </a>
+
+                <a asp-area=""
+                   asp-controller="BanGiaoXe"
+                   asp-action="Index">
+                    <span>⇄</span> Bàn giao / Trả xe
+                </a>
+
+                <a asp-area=""
+                   asp-controller="ThanhToan"
+                   asp-action="Index">
+                    <span>◉</span> Thanh toán
+                </a>
+
+                <a asp-area=""
+                   asp-controller="SuCo"
+                   asp-action="Index">
+                    <span>⚠</span> Sự cố / Phụ thu
+                </a>
+
+                <div class="menu-title">QUẢN LÝ HỆ THỐNG</div>
+
+                <a asp-area=""
+                   asp-controller="KhachHang"
+                   asp-action="Index">
+                    <span>♙</span> Khách hàng
+                </a>
+
+                <a asp-area=""
+                   asp-controller="NhanVien"
+                   asp-action="Index">
+                    <span>♧</span> Nhân viên
+                </a>
+
+                <a asp-area=""
+                   asp-controller="TaiKhoan"
+                   asp-action="Index">
+                    <span>⚙</span> Tài khoản
+                </a>
+
+                <a asp-area=""
+                   asp-controller="ThongKe"
+                   asp-action="Index">
+                    <span>▥</span> Thống kê doanh thu
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+                    ← Về trang chủ
+                </a>
+            </div>
+
+        </aside>
+
+        <div class="admin-main">
+
+            <header class="admin-header">
+
+                <div class="header-left">
+                    <span>BẢNG ĐIỀU KHIỂN</span>
+                    <span class="header-divider">/</span>
+                    <strong>@ViewData["Title"]</strong>
+                </div>
+
+                <div class="header-right">
+
+                    <span class="header-user">
+                        @User.Identity?.Name
+                    </span>
+
+                    <form asp-area=""
+                          asp-controller="TaiKhoan"
+                          asp-action="DangXuat"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="logout-btn">
+                            Đăng xuất
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </header>
+
+            <main class="admin-content">
+                @RenderBody()
+            </main>
+
+        </div>
+
+    </div>
+
+    <script>
+        const search = document.getElementById("menuSearch");
+
+        if (search) search.addEventListener("input", function () {
+
+            const keyword = this.value.toLowerCase();
+
+            document.querySelectorAll(".admin-menu a")
+                .forEach(function (item) {
+
+                    const text = item.textContent.toLowerCase();
+
+                    item.style.display =
+                        text.includes(keyword) ? "flex" : "none";
+                });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

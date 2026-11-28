@@ -1,0 +1,890 @@
+﻿/* BIZBIKE Admin — vùng phong cách riêng, không ghi đè admin.css */
+.qlx {
+    font-family: inherit;
+    color: #f3f2f1;
+    max-width: 1600px;
+    margin: auto;
+    --gold: #c8a568;
+    --line: #34353b;
+    --panel: #202126;
+    --muted: #a4a5af
+}
+
+    .qlx * {
+        box-sizing: border-box
+    }
+
+    .qlx a {
+        text-decoration: none
+    }
+
+    .qlx button, .qlx input, .qlx select, .qlx textarea {
+        font: inherit
+    }
+
+.qlx-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 25px
+}
+
+    .qlx-heading h1 {
+        font-size: clamp(24px,2.2vw,32px);
+        margin: 10px 0 8px;
+        font-weight: 800;
+        letter-spacing: -.5px;
+        color: #fff
+    }
+
+    .qlx-heading p, .qlx-panel-top p {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0
+    }
+
+.qlx-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    color: #777982;
+    font-size: 12px
+}
+
+    .qlx-breadcrumb a {
+        color: #a7a8b1
+    }
+
+    .qlx-breadcrumb strong {
+        color: var(--gold)
+    }
+
+.qlx-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 15px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s,border .2s,transform .2s
+}
+
+    .qlx-btn:hover {
+        transform: translateY(-1px)
+    }
+
+    .qlx-btn:focus-visible, .qlx a:focus-visible, .qlx input:focus-visible, .qlx select:focus-visible, .qlx textarea:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px
+    }
+
+.qlx-btn-primary {
+    background: var(--gold);
+    color: #171717 !important
+}
+
+    .qlx-btn-primary:hover {
+        background: #dfbc7c
+    }
+
+.qlx-btn-muted {
+    background: #34353b;
+    color: #eee !important
+}
+
+    .qlx-btn-muted:hover {
+        background: #414249
+    }
+
+.qlx-btn-outline {
+    background: transparent;
+    color: #d9d8d8 !important;
+    border-color: #44454c
+}
+
+    .qlx-btn-outline:hover {
+        border-color: var(--gold)
+    }
+
+.qlx-btn:disabled {
+    opacity: .55;
+    cursor: wait;
+    transform: none
+}
+
+.qlx-flash {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    border-radius: 11px;
+    border: 1px solid;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px
+}
+
+.qlx-flash-success {
+    background: #17352b;
+    border-color: #2c7652;
+    color: #b9f3d3
+}
+
+.qlx-flash-error {
+    background: #3d2328;
+    border-color: #87434e;
+    color: #ffc6cd
+}
+
+.qlx-close-flash {
+    margin-left: auto;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 22px
+}
+
+.qlx-stats {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 13px;
+    margin-bottom: 22px
+}
+
+.qlx-stat {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 17px 18px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--panel);
+    color: inherit !important;
+    transition: border-color .2s,transform .2s
+}
+
+    .qlx-stat:hover {
+        border-color: #69614f;
+        transform: translateY(-2px)
+    }
+
+.qlx-stat-selected {
+    border-color: var(--gold);
+    box-shadow: inset 0 0 0 1px #c8a56844
+}
+
+.qlx-stat-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #c5c5cc;
+    display: flex;
+    align-items: center;
+    gap: 7px
+}
+
+.qlx-stat strong {
+    font-size: 29px;
+    font-weight: 800;
+    line-height: 1
+}
+
+.qlx-stat small {
+    font-size: 11px;
+    color: #8f919b
+}
+
+.qlx-dot {
+    display: inline-block;
+    height: 7px;
+    width: 7px;
+    border-radius: 50%;
+    background: #8f9097;
+    flex: none
+}
+
+    .qlx-dot.ready {
+        background: #36c38b
+    }
+
+    .qlx-dot.rented {
+        background: #699af4
+    }
+
+    .qlx-dot.repair {
+        background: #ffbf57
+    }
+
+    .qlx-dot.stopped {
+        background: #ef6b73
+    }
+
+.qlx-panel {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 15px;
+    overflow: hidden
+}
+
+.qlx-panel-top {
+    padding: 20px 22px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap
+}
+
+    .qlx-panel-top h2 {
+        font-size: 17px;
+        margin: 0 0 6px
+    }
+
+    .qlx-panel-top strong {
+        color: #fff
+    }
+
+.qlx-search-form {
+    padding: 0 22px 20px;
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 10px
+}
+
+.qlx-search-box {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #18191e;
+    border: 1px solid #41424a;
+    border-radius: 9px;
+    padding: 0 12px
+}
+
+    .qlx-search-box span {
+        font-size: 23px;
+        color: #999
+    }
+
+    .qlx-search-box input {
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        padding: 11px 0;
+        background: transparent;
+        color: #fff;
+        font-size: 13px
+    }
+
+.qlx-search-form select, .qlx-field input, .qlx-field select, .qlx-field textarea {
+    background: #18191e;
+    border: 1px solid #41424a;
+    color: #f5f5f5;
+    border-radius: 9px;
+    padding: 11px 12px;
+    min-height: 44px;
+    outline: 0
+}
+
+.qlx-search-form select {
+    min-width: 165px;
+    font-size: 13px
+}
+
+.qlx-table-scroll {
+    width: 100%;
+    overflow-x: auto
+}
+
+.qlx-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px
+}
+
+    .qlx-table th {
+        text-align: left;
+        color: #9697a1;
+        background: #1b1c21;
+        padding: 14px 18px;
+        font-size: 10px;
+        letter-spacing: 1px;
+        font-weight: 800
+    }
+
+    .qlx-table td {
+        padding: 15px 18px;
+        border-top: 1px solid #32333b;
+        font-size: 13px;
+        color: #e5e4e6;
+        vertical-align: middle
+    }
+
+    .qlx-table tbody tr:hover {
+        background: #ffffff06
+    }
+
+    .qlx-table .qlx-align-right {
+        text-align: right
+    }
+
+.qlx-vehicle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 175px
+}
+
+    .qlx-vehicle img {
+        width: 70px;
+        height: 54px;
+        object-fit: cover;
+        border-radius: 9px;
+        background: #17181a
+    }
+
+    .qlx-vehicle strong {
+        display: block;
+        font-size: 13px;
+        color: #fff
+    }
+
+    .qlx-vehicle small, .qlx-small-line {
+        display: block;
+        color: #91929c;
+        font-size: 11px;
+        margin-top: 5px
+    }
+
+.qlx-license {
+    font-weight: 700;
+    color: #c6c8ce;
+    white-space: nowrap
+}
+
+.qlx-price {
+    font-weight: 800;
+    color: #e1bc7a !important;
+    white-space: nowrap
+}
+
+.qlx-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: 30px;
+    border: 1px solid #44464c;
+    font-size: 11px;
+    white-space: nowrap
+}
+
+    .qlx-status.ready {
+        background: #18392b;
+        color: #75dda9;
+        border-color: #305d49
+    }
+
+    .qlx-status.rented {
+        background: #1b2d47;
+        color: #a3c8ff;
+        border-color: #344d6e
+    }
+
+    .qlx-status.repair {
+        background: #48371f;
+        color: #f5cf82;
+        border-color: #70552c
+    }
+
+    .qlx-status.stopped {
+        background: #402329;
+        color: #ffa6b1;
+        border-color: #733a46
+    }
+
+.qlx-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap
+}
+
+.qlx-post-form {
+    margin: 0
+}
+
+.qlx-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 8px 10px;
+    background: #2e2f36;
+    color: #e8e8e8 !important;
+    border: 1px solid #484952;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700
+}
+
+    .qlx-icon-btn:hover {
+        background: #41424b;
+        border-color: #a3a3ac
+    }
+
+.qlx-action-danger {
+    color: #ffb2b9 !important
+}
+
+.qlx-action-restore {
+    color: #a3e6ba !important
+}
+
+.qlx-action-locked {
+    font-size: 11px;
+    color: #9a9ca8
+}
+
+.qlx-empty {
+    text-align: center !important;
+    padding: 50px 10px !important
+}
+
+.qlx-empty-icon {
+    font-size: 45px;
+    color: var(--gold)
+}
+
+.qlx-empty strong {
+    display: block;
+    font-size: 17px;
+    margin: 6px
+}
+
+.qlx-empty p {
+    color: #a9a9b2
+}
+
+.qlx-panel-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 22px;
+    border-top: 1px solid var(--line);
+    color: #a8a8b0;
+    font-size: 12px
+}
+
+.qlx-pagination {
+    display: flex;
+    gap: 5px
+}
+
+    .qlx-pagination a {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-width: 34px;
+        height: 34px;
+        padding: 0 8px;
+        border-radius: 7px;
+        border: 1px solid #45464e;
+        color: #ddd
+    }
+
+        .qlx-pagination a.active {
+            color: #171717;
+            background: var(--gold);
+            border-color: var(--gold);
+            font-weight: 800
+        }
+
+        .qlx-pagination a.qlx-disabled {
+            opacity: .3;
+            pointer-events: none
+        }
+
+.qlx-dialog {
+    max-width: min(400px,calc(100% - 28px));
+    background: #25262c;
+    color: #f6f6f6;
+    border: 1px solid #54555f;
+    border-radius: 17px;
+    padding: 26px;
+    box-shadow: 0 25px 100px #0009
+}
+
+    .qlx-dialog::backdrop {
+        background: #000a
+    }
+
+    .qlx-dialog h2 {
+        font-size: 20px;
+        margin: 10px 0
+    }
+
+    .qlx-dialog p {
+        color: #b5b5bd;
+        font-size: 13px;
+        line-height: 1.7
+    }
+
+.qlx-dialog-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    background: #493925;
+    border: 1px solid #8d6530;
+    color: #ffd995;
+    font-weight: 800;
+    border-radius: 50%
+}
+
+.qlx-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px
+}
+
+.qlx-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 330px;
+    gap: 18px;
+    align-items: start
+}
+
+.qlx-form-main {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0
+}
+
+.qlx-form-section {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px
+}
+
+.qlx-section-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 21px
+}
+
+    .qlx-section-title > span {
+        background: #4b3d29;
+        color: #f1c787;
+        border: 1px solid #76603b;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        flex: none
+    }
+
+    .qlx-section-title h2 {
+        font-size: 16px;
+        margin: 0 0 6px
+    }
+
+    .qlx-section-title p {
+        font-size: 12px;
+        margin: 0;
+        color: #a0a1aa;
+        line-height: 1.5
+    }
+
+.qlx-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 17px
+}
+
+.qlx-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0
+}
+
+    .qlx-field.full {
+        grid-column: 1/-1
+    }
+
+    .qlx-field label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #d1d1d6
+    }
+
+    .qlx-field input, .qlx-field select, .qlx-field textarea {
+        width: 100%;
+        max-width: 100%;
+        font-size: 13px
+    }
+
+    .qlx-field textarea {
+        resize: vertical
+    }
+
+    .qlx-field input[readonly] {
+        opacity: .65;
+        cursor: not-allowed
+    }
+
+.qlx-money {
+    display: flex;
+    align-items: center;
+    position: relative
+}
+
+    .qlx-money input {
+        padding-right: 52px
+    }
+
+    .qlx-money > span {
+        position: absolute;
+        right: 12px;
+        color: #8e8f99;
+        font-size: 11px;
+        pointer-events: none
+    }
+
+.qlx-field > span, .qlx-field span.field-validation-error, .qlx-validation, .qlx-form-aside > section > span {
+    font-size: 11px;
+    color: #ff9a9a
+}
+
+    .qlx-validation:not(:empty) {
+        padding: 12px;
+        border-radius: 8px;
+        background: #42282d;
+        margin-bottom: 16px
+    }
+
+    .qlx-validation ul {
+        margin: 0;
+        padding-left: 18px
+    }
+
+.qlx-input-note {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px
+}
+
+    .qlx-input-note small {
+        color: #90919b
+    }
+
+.qlx-photo-wrap {
+    position: relative;
+    border: 1px dashed #60616b;
+    background: #17181d;
+    border-radius: 11px;
+    overflow: hidden
+}
+
+    .qlx-photo-wrap img {
+        width: 100%;
+        height: 190px;
+        display: block;
+        object-fit: cover
+    }
+
+.qlx-image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #0c0c0ec9;
+    padding: 8px;
+    color: #c6c7cb;
+    text-align: center;
+    font-size: 11px
+}
+
+.qlx-upload-btn {
+    display: block;
+    margin-top: 12px;
+    padding: 11px;
+    border: 1px solid #69604e;
+    border-radius: 9px;
+    text-align: center;
+    color: #ebcc98;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer
+}
+
+    .qlx-upload-btn:hover {
+        background: #373226
+    }
+
+.qlx-hidden-file {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden
+}
+
+.qlx-photo-hint {
+    display: block;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #93949d;
+    margin-top: 9px
+}
+
+.qlx-help-box {
+    margin-top: 16px;
+    background: #2a281f;
+    border: 1px solid #6a5836;
+    border-radius: 11px;
+    padding: 15px
+}
+
+    .qlx-help-box strong {
+        font-size: 12px;
+        color: #e7c88e
+    }
+
+    .qlx-help-box p {
+        font-size: 11px;
+        line-height: 1.7;
+        color: #c3b9a5;
+        margin: 6px 0 0
+    }
+
+.qlx-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 18px 0
+}
+
+    .qlx-form-actions .qlx-btn {
+        min-width: 140px
+    }
+
+@media(max-width:1320px) {
+    .qlx-stats {
+        grid-template-columns: repeat(3,minmax(0,1fr))
+    }
+}
+
+@media(max-width:1050px) {
+    .qlx-form-layout {
+        grid-template-columns: 1fr
+    }
+
+    .qlx-form-aside {
+        max-width: 480px
+    }
+}
+
+@media(max-width:750px) {
+    .qlx-stats {
+        grid-template-columns: repeat(2,minmax(0,1fr))
+    }
+
+    .qlx-form-section {
+        padding: 17px
+    }
+
+    .qlx-grid {
+        grid-template-columns: 1fr
+    }
+
+    .qlx-search-form {
+        padding: 0 14px 16px
+    }
+
+    .qlx-search-box {
+        flex-basis: 100%
+    }
+
+    .qlx-panel-top {
+        padding: 16px 14px
+    }
+
+    .qlx-panel-bottom {
+        padding: 14px
+    }
+
+    .qlx-heading {
+        align-items: flex-start
+    }
+
+    .qlx-form-actions {
+        justify-content: stretch;
+        flex-wrap: wrap
+    }
+
+        .qlx-form-actions .qlx-btn {
+            flex: 1
+        }
+}
+
+@media(max-width:440px) {
+    .qlx-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px
+    }
+
+    .qlx-stat {
+        padding: 13px
+    }
+
+        .qlx-stat strong {
+            font-size: 23px
+        }
+
+        .qlx-stat small {
+            font-size: 10px
+        }
+
+    .qlx-search-form select {
+        width: 100%
+    }
+
+    .qlx-search-form button, .qlx-search-form > a {
+        flex: 1
+    }
+
+    .qlx-heading .qlx-btn {
+        width: 100%
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .qlx-btn, .qlx-stat {
+        transition: none
+    }
+}

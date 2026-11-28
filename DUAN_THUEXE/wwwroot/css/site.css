@@ -953,3 +953,82 @@ html {
         height: 260px;
     }
 }
+
+/* Chi tiết xe - Giá gốc gạch ngang và giá ưu đãi theo bảng giá Admin */
+.price-tiers.price-deals {
+    display: grid;
+    gap: 0;
+    padding: 8px 0;
+}
+
+.price-deals .price-deal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 13px 0;
+}
+
+    .price-deals .price-deal-row + .price-deal-row {
+        border-top: 1px solid #f0ede8;
+    }
+
+.price-deals .price-deal-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 650;
+    color: #4b4540;
+}
+
+    .price-deals .price-deal-label small {
+        color: #91877b;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+.price-deals .price-deal-values {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.price-deals .price-deal-original {
+    color: #999;
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    font-size: 14px;
+}
+
+.price-deals .price-deal-badge {
+    background: #fce8dc;
+    color: #a24716;
+    border-radius: 99px;
+    padding: 3px 8px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.price-deals .price-deal-current {
+    color: #ae8746;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.price-deals .price-deal-deposit strong {
+    color: #262626;
+    font-size: 16px;
+}
+
+@media (max-width: 480px) {
+    .price-deals .price-deal-row {
+        align-items: flex-start;
+    }
+
+    .price-deals .price-deal-values {
+        flex: 1 1 170px;
+    }
+}

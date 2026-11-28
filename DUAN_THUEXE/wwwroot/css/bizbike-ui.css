@@ -1,16 +1,4 @@
-﻿/* =====================================================================
-   BIZBIKE UI  -  giao diện mới (nạp SAU site.css để ghi đè)
-   Mục lục:
-   0. Biến màu & nền chung        7. Trang chủ: số liệu, các khối nội dung
-   1. Chuyển trang, hiện dần      8. Chân trang (đường + xe chạy)
-   2. Header + thanh tiến trình   9. Nút, gợn sóng, nghiêng thẻ 3D
-   3. Màn hình chờ               10. Trang Thuê xe / Chi tiết / Hướng dẫn
-   4. Hero trang chủ             11. Nút lên đầu trang
-   5. Ô tìm kiếm trong hero      12. Điện thoại
-   6. Chữ bay vào                13. Giảm chuyển động
-   ===================================================================== */
-
-/* ---------- 0. Biến màu & nền chung ---------- */
+﻿
 :root {
     --bz-bg: #0e0e11;
     --bz-ink: #17171c;

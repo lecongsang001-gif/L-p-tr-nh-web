@@ -8,6 +8,14 @@
 
     string? tuNgayStr = Model.TuNgay?.ToString("yyyy-MM-dd");
     string? denNgayStr = Model.DenNgay?.ToString("yyyy-MM-dd");
+
+    // Giá gốc được tính từ giá ngày. Giá ưu đãi là giá Admin đã lưu.
+    decimal giaTuanGoc = Model.GiaTheoNgay * 7m;
+    decimal giaThangGoc = Model.GiaTheoNgay * 30m;
+    bool uuDaiTuan = giaTuanGoc > 0 && Model.GiaTheoTuan > 0 && Model.GiaTheoTuan < giaTuanGoc;
+    bool uuDaiThang = giaThangGoc > 0 && Model.GiaTheoThang > 0 && Model.GiaTheoThang < giaThangGoc;
+    decimal phanTramTuan = uuDaiTuan ? (giaTuanGoc - Model.GiaTheoTuan) * 100m / giaTuanGoc : 0m;
+    decimal phanTramThang = uuDaiThang ? (giaThangGoc - Model.GiaTheoThang) * 100m / giaThangGoc : 0m;
 }
 
 <div class="rent-page">
@@ -65,10 +73,33 @@
 
                     <p class="detail-price">@Model.GiaTheoNgay.ToString("N0")đ <span>/ ngày</span></p>
 
-                    <div class="price-tiers">
-                        <div><span>Theo tuần</span><strong>@Model.GiaTheoTuan.ToString("N0")đ</strong></div>
-                        <div><span>Theo tháng</span><strong>@Model.GiaTheoThang.ToString("N0")đ</strong></div>
-                        <div><span>Tiền cọc</span><strong>@Model.TienCoc.ToString("N0")đ</strong></div>
+                    <div class="price-tiers price-deals" aria-label="Bảng giá thuê xe">
+                        <div class="price-deal-row">
+                            <span class="price-deal-label">Theo tuần <small>7 ngày</small></span>
+                            <span class="price-deal-values">
+                                @if (uuDaiTuan)
+                                {
+                                    <span class="price-deal-original">@giaTuanGoc.ToString("N0")đ</span>
+                                    <span class="price-deal-badge">Giảm @phanTramTuan.ToString("0.#")%</span>
+                                }
+                                <strong class="price-deal-current">@Model.GiaTheoTuan.ToString("N0")đ</strong>
+                            </span>
+                        </div>
+                        <div class="price-deal-row">
+                            <span class="price-deal-label">Theo tháng <small>30 ngày</small></span>
+                            <span class="price-deal-values">
+                                @if (uuDaiThang)
+                                {
+                                    <span class="price-deal-original">@giaThangGoc.ToString("N0")đ</span>
+                                    <span class="price-deal-badge">Giảm @phanTramThang.ToString("0.#")%</span>
+                                }
+                                <strong class="price-deal-current">@Model.GiaTheoThang.ToString("N0")đ</strong>
+                            </span>
+                        </div>
+                        <div class="price-deal-row price-deal-deposit">
+                            <span class="price-deal-label">Tiền cọc</span>
+                            <strong>@Model.TienCoc.ToString("N0")đ</strong>
+                        </div>
                     </div>
 
                     <!-- FORM CHỌN NGÀY: gửi GET về chính trang này

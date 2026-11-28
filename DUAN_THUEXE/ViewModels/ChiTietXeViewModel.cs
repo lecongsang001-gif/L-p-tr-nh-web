@@ -35,7 +35,8 @@
         public bool? ConTrong { get; set; }
 
         // Tổng tiền thuê dự kiến (tự tính, không cần lưu)
-        public decimal TongTien => GiaTheoNgay * SoNgay;
+        public decimal TongTien { get; set; }
+        public bool CoGiaHieuLuc { get; set; }
 
         // Gợi ý các xe cùng loại
         public List<XeViewModel> XeLienQuan { get; set; } = new();

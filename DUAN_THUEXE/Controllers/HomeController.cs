@@ -35,7 +35,12 @@ namespace DUAN_THUEXE.Controllers
                     .ToList()
                     .Select(x =>
                     {
-                        var gia = x.BangGia.OrderByDescending(b => b.ApDungTu).FirstOrDefault();
+                        var homNay = DateOnly.FromDateTime(DateTime.Today);
+                        var gia = x.BangGia
+                            .Where(b => b.ApDungTu <= homNay &&
+                                (!b.ApDungDen.HasValue || b.ApDungDen.Value >= homNay))
+                            .OrderByDescending(b => b.ApDungTu)
+                            .FirstOrDefault();
                         return new XeViewModel
                         {
                             MaXe = x.MaXe,

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
@@ -38,13 +38,64 @@
 
         <a class="logo" asp-controller="Home" asp-action="Index">BIZ<span class="logo-bike">BIKE</span></a>
 
-        <nav class="menu">
-            <a class="menu-link" asp-controller="Home" asp-action="Index">Trang chủ</a>
-            <a class="menu-link" asp-controller="ThueXe" asp-action="Index">Thuê xe</a>
-            <a class="menu-link" asp-controller="HuongDan" asp-action="Index">Hướng dẫn</a>
-            <a class="menu-link" href="#">Tra cứu đơn</a>
-            <a class="menu-link" href="#">Đăng nhập</a>
-        </nav>
+       <nav class="menu">
+    <a class="menu-link"
+       asp-controller="Home"
+       asp-action="Index">
+        Trang chủ
+    </a>
+
+    <a class="menu-link"
+       asp-controller="ThueXe"
+       asp-action="Index">
+        Thuê xe
+    </a>
+
+    <a class="menu-link"
+       asp-controller="HuongDan"
+       asp-action="Index">
+        Hướng dẫn
+    </a>
+
+    <a class="menu-link" href="#">
+        Tra cứu đơn
+    </a>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        if (User.IsInRole("Admin"))
+        {
+            <a class="menu-link"
+               asp-area=""
+               asp-controller="Dashboard"
+               asp-action="Index">
+                Quản lý
+            </a>
+        }
+
+        <form asp-area=""
+              asp-controller="TaiKhoan"
+              asp-action="DangXuat"
+              method="post"
+              style="display:inline;">
+
+            <button type="submit" class="menu-link"
+                    style="background:none;border:none;cursor:pointer;">
+                Đăng xuất
+            </button>
+        </form>
+    }
+    else
+    {
+        <a class="menu-link"
+           asp-area=""
+           asp-controller="TaiKhoan"
+           asp-action="DangNhap">
+            Đăng nhập
+        </a>
+
+    }
+</nav>
 
         <a href="#" class="btn-list-bike">Cho thuê xe</a>
 
@@ -89,7 +140,6 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/bike-svg.js" asp-append-version="true"></script>
     <script src="~/js/bizbike-ui.js" asp-append-version="true"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

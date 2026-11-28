@@ -1,0 +1,23 @@
+﻿@model DUAN_THUEXE.ViewModels.QuanLyXeFormViewModel
+@{
+    ViewData["Title"] = "Thêm xe mới";
+    ViewData["LaSua"] = false;
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<link rel="stylesheet" href="~/css/quanlyxe.css" asp-append-version="true" />
+<section class="qlx" data-qlx-page="form">
+    <div class="qlx-heading">
+        <div>
+            <div class="qlx-breadcrumb"><a asp-controller="Dashboard" asp-action="Index">Tổng quan</a><span>/</span><a asp-action="Index">Quản lý xe</a><span>/</span><strong>Thêm xe</strong></div>
+            <h1>Thêm phương tiện mới</h1><p>Bổ sung xe vào hệ thống BIZBIKE.</p>
+        </div>
+    </div>
+    <form asp-action="Them" method="post" enctype="multipart/form-data" id="qlxVehicleForm">
+        @Html.AntiForgeryToken()
+        <partial name="_Form" model="Model" />
+    </form>
+</section>
+<script src="~/js/quanlyxe.js" asp-append-version="true" defer></script>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
